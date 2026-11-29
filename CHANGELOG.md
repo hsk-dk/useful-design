@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 (udkast)
+
+Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.
+
+- Ny beslutning D32: varmeskala i en domænefarve, udledt efter en fast regel (L* 96, 81, 65, 46, 28).
+- Nye klasser `u-heat-scale--2`, `--3` og `--4`, der giver varmeskalaen turkis, violet eller rav (`--data-2…4`). Uden klasse er skalaen blå som før.
+- Nyt script `scripts/heat-scale.mjs`, der udleder og måler en skala for en apps egen domænefarve.
+- Kontrastkontrollen tester, at hver skala er præcis den udledte for sit `--data-N`, og at den består D28 (9 L* mellem trin, delta E 10, tekst 4,5 til 1, kant 3 til 1).
+- Foreslået af SparkSpend, hvis varmetabeller farves efter domæne (pris og elbil).
+
 ## 0.7.0 (udkast)
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.

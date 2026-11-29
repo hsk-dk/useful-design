@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { deriveScale, measure } from './heat-scale.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(join(root, 'src', 'tokens.css'), 'utf8');
@@ -157,6 +158,18 @@ rule(heatNb >= 9, 'Heat: each step is at least 9 L* darker than the one before (
 let heatDe = Infinity;
 for (let i = 1; i < 5; i++) for (const k of Object.keys(M)) heatDe = Math.min(heatDe, dE(v(`heat-${i}`), v(`heat-${i + 1}`), k));
 rule(heatDe >= 10, 'Heat: neighbouring steps are delta E 10 or more for every kind of colour vision', `(smallest ${heatDe.toFixed(0)})`);
+
+// ---- Heat scales in the data colours (D32) -----------------------------------------------------------------------------------
+// Each .u-heat-scale--N must be exactly the scale derived from --data-N (so it cannot drift) and meet the same D28 requirements.
+const components = readFileSync(join(root, 'src', 'components.css'), 'utf8');
+for (const m of components.matchAll(/\.u-heat-scale--(\d)\s*\{([^}]*)\}/g)) {
+	const steps = [1, 2, 3, 4, 5].map((i) => (m[2].match(new RegExp(`--heat-${i}:\\s*(#[0-9a-fA-F]{6})`)) || [])[1]?.toLowerCase());
+	const on = [1, 2, 3, 4, 5].map((i) => v(`heat-on-${i}`));
+	const derived = deriveScale(v(`data-${m[1]}`)).steps;
+	rule(steps.join() === derived.join(), `Heat scale ${m[1]}: equals the scale derived from --data-${m[1]}`, steps.join() === derived.join() ? '' : `(${steps.join(' ')} vs ${derived.join(' ')})`);
+	const r = measure(steps, on, v('heat-border'));
+	rule(r.lightness >= 9 && r.colourVision >= 10 && r.text >= TEXT && r.border >= UI, `Heat scale ${m[1]}: meets D28`, `(L* step ${r.lightness.toFixed(1)}, delta E ${r.colourVision.toFixed(0)}, text ${r.text.toFixed(2)}, border ${r.border.toFixed(2)})`);
+}
 
 // Pairings that must NOT be used for text. Documented so nobody "fixes" them back.
 const known = [

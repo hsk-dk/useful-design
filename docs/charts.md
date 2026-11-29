@@ -77,6 +77,21 @@ Brug `--heat-1…5` (`u-heat--1…5`), når hvert felt har en værdi, der kan tr
 - Felterne er `u-heat`, har kant og er mindst 44 px (36 px med `u-pointer-aware` og mus). Klikbare felter er `<button>`, og matrixen er en `<table>` med `<th scope>` for række og kolonne.
 - Matrixen har et tekstalternativ og kan vises som liste (D26).
 
+### Varmeskala i en domænefarve (D32)
+
+Hvis matrixen hører til ét domæne, der har sin egen farve i appen (pris, elbil, varmepumpe), kan skalaen have den farve, så farven fortæller hvilken slags data der er tale om. Sæt `u-heat-scale--2`, `--3` eller `--4` på tabellen: cellerne (`u-heat--1…5`) bruger så turkis, violet eller rav i stedet for blå. Teksten, kanten og skraveringen for "ingen værdi" er de samme som i D28.
+
+- **Udled skalaen, aflæs den ikke.** Trin 1 til 5 er farven ved L* 96, 81, 65, 46 og 28 (fra hvid mod farven, og fra farven mod sort for de mørke trin). Brug `node scripts/heat-scale.mjs '#rrggbb'` for en farve, appen selv har; scriptet skriver CSS og måler D28's krav. Består farven ikke (delta E, tekst eller kant), skal farven ændres, ikke trinene finjusteres i hånden.
+- **Samme farve, samme domæne i hele appen** (D24). En skala i appens elbilfarve må ikke bruges til noget andet end elbil, og en matrix med to domæner skal bruge den blå skala.
+- **Ét domæne pr. matrix.** Skal to skalaer sammenlignes, så brug samme interval for begge og vis forklaringen ved hver.
+
+```html
+<table class="u-heat-scale--2">
+  <caption>Ladninger pr. time</caption>
+  <tbody><tr><td><span class="u-heat u-heat--4">7</span></td></tr></tbody>
+</table>
+```
+
 ```html
 <table>
   <caption>Hvor mange kan, pr. tidspunkt</caption>
