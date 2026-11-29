@@ -16,7 +16,7 @@ Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-kompo
 | `docs/migration.md` | Tjekliste pr. app. |
 | `docs/k5-forslag.md` | Forslag til ny konvention K5 i dashboardets `platform-conventions.md`. |
 | `scripts/` | `build.mjs` (samler filen), `check-contrast.mjs` (WCAG 2.2 AA), `check-version.mjs` (er en app bagud?). |
-| `assets/` | Baggrundsfoto og logoer, også en hvid logoudgave (`useful-logo-light.svg`) til den blå header. |
+| `assets/` | Baggrundsfoto og logoer, også en hvid logoudgave (`useful-logo-light.svg`) til den blå header og flisen alene (`useful-mark.svg`), som `u-wordmark__mark` bruger. |
 
 ## Sådan tager en app den i brug
 

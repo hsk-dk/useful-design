@@ -9,6 +9,7 @@ Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.
 - Nyt script `scripts/heat-scale.mjs`, der udleder og måler en skala for en apps egen domænefarve.
 - Kontrastkontrollen tester, at hver skala er præcis den udledte for sit `--data-N`, og at den består D28 (9 L* mellem trin, delta E 10, tekst 4,5 til 1, kant 3 til 1).
 - Foreslået af SparkSpend, hvis varmetabeller farves efter domæne (pris og elbil).
+- Rettet: `u-wordmark__mark` er nu flisen fra det store Useful-logo (ramme, tre skrå og to lodrette streger). Før var det en ramme med én skrå streg, der hældte den forkerte vej. Mærket er 27 × 20 px (før 22 × 16) og tegnes som maske, så det stadig følger `currentcolor`. Ny kilde-SVG: `assets/useful-mark.svg`.
 
 ## 0.7.0 (udkast)
 

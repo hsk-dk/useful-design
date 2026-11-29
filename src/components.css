@@ -252,16 +252,18 @@
 /* Night header: the solid night blue of useful.dk's top bar. Same text and focus rules as the default header. */
 .u-header--night { background: var(--color-night); }
 
-/* Wordmark: the small frame mark and USEFUL in spaced capitals, as on useful.dk. Put the app name after it in
- * u-wordmark__app. On a light surface add u-wordmark--ink. The mark is decoration: give the link an accessible name. */
+/* Wordmark: the tile from the Useful logo and USEFUL in spaced capitals, as on useful.dk. The mark is the tile from
+ * assets/useful-mark.svg, drawn as a mask so it takes currentcolor. Put the app name after it in u-wordmark__app. On a light surface add u-wordmark--ink. The mark is decoration: give the link an accessible name. */
 .u-wordmark { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--target-size); color: var(--color-on-night); text-decoration: none; }
-.u-wordmark__mark { position: relative; display: block; flex: none; width: 22px; height: 16px; border: 2px solid currentcolor; opacity: 0.9; }
-.u-wordmark__mark::after { content: ''; position: absolute; inset: 0; background: linear-gradient(155deg, transparent 46%, currentcolor 46% 54%, transparent 54%); }
+.u-wordmark__mark { display: block; flex: none; width: 27px; height: 20px; background: currentcolor; opacity: 0.9;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 200 150' fill='none' stroke='%23000' stroke-linecap='square'%3E%3Crect x='45' y='45' width='190' height='140' stroke-width='16'/%3E%3Cpath d='M55 55L225 110M55 90L225 145M55 125L225 180M95 55V185M150 55V185' stroke-width='10'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 200 150' fill='none' stroke='%23000' stroke-linecap='square'%3E%3Crect x='45' y='45' width='190' height='140' stroke-width='16'/%3E%3Cpath d='M55 55L225 110M55 90L225 145M55 125L225 180M95 55V185M150 55V185' stroke-width='10'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .u-wordmark__name { font-size: var(--text-md); font-weight: var(--weight-extrabold); letter-spacing: 0.06em; text-transform: uppercase; }
 .u-wordmark__app { padding-left: var(--space-3); border-left: 1px solid rgba(255, 255, 255, 0.4); font-size: var(--text-lg); font-weight: var(--weight-extrabold); letter-spacing: var(--letter-spacing-heading); }
 .u-wordmark--ink { color: var(--color-text); }
 .u-wordmark--ink .u-wordmark__app { border-left-color: var(--color-border-control); }
 .u-wordmark:focus-visible { outline: 2px solid currentcolor; outline-offset: 2px; }
+@media (forced-colors: active) { .u-wordmark__mark { forced-color-adjust: none; background: CanvasText; } }
 
 /* Page on paper: the light ground of useful.dk below the hero, instead of the photo. Combine with u-page. */
 .u-page--paper { background-color: var(--color-paper); }
