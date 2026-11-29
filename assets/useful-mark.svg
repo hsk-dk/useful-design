@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 200 150" fill="none" stroke="#16263f" stroke-linecap="square">
+  <!-- The tile from useful-logo.svg (same coordinates), cropped to the tile. Strokes are thicker than in the
+       full logo so the grid stays readable at 20-30 px; u-wordmark__mark uses this shape as a mask. -->
+  <rect x="45" y="45" width="190" height="140" stroke-width="16"/>
+  <path d="M55 55L225 110M55 90L225 145M55 125L225 180M95 55V185M150 55V185" stroke-width="10"/>
+</svg>
