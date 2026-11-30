@@ -59,7 +59,7 @@ document.querySelectorAll('.u-card--spotlight').forEach(c => c.addEventListener(
 
 ## Versionering
 
-Semantisk versionering: **patch** for rettelser, **minor** for nye tokens eller klasser, **major** for brydende ændringer (omdøbte eller fjernede tokens/klasser, ændrede betydninger). Hver ændring kommer i `CHANGELOG.md`. Udgiv en version ved at sætte et tag (`v0.1.0`).
+Semantisk versionering: **patch** for rettelser, **minor** for nye tokens eller klasser, **major** for brydende ændringer (omdøbte eller fjernede tokens/klasser, ændrede betydninger). Hver ændring kommer i `CHANGELOG.md`. Udgiv en version ved at hæve `VERSION` (og `package.json`), bygge og skrive posten i `CHANGELOG.md`. Når ændringen af `VERSION` lander på main, sætter workflowet `Tag version` tagget (`v0.1.0`) af sig selv, hvis kontrollerne består og tagget ikke findes. Det kan også startes i hånden fra Actions-fanen.
 
 ## Ændringer
 
