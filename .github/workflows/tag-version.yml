@@ -1,0 +1,87 @@
+# Sætter tagget vX.Y.Z, når VERSION ændres på main.
+# Springer over, hvis tagget allerede findes. Fejler (uden at tagge), hvis
+# VERSION ikke er X.Y.Z, ikke stemmer med package.json og dist/useful.css,
+# mangler en post i CHANGELOG.md, eller hvis kontrollerne ikke består.
+name: Tag version
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tag-version
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read VERSION
+        id: version
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error file=VERSION::VERSION skal være X.Y.Z, fandt '$version'"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if tag exists
+        id: exists
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/${{ steps.version.outputs.tag }}" > /dev/null; then
+            echo "Tagget ${{ steps.version.outputs.tag }} findes allerede. Intet at gøre."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.exists.outputs.exists == 'false'
+        with:
+          node-version: 20
+
+      - name: Version matches package.json, dist and CHANGELOG
+        if: steps.exists.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          pkg="$(node -p "require('./package.json').version")"
+          if [ "$pkg" != "$VERSION" ]; then
+            echo "::error file=package.json::package.json har $pkg, VERSION har $VERSION"
+            exit 1
+          fi
+          if ! head -n 1 dist/useful.css | grep -qF "useful-design v$VERSION "; then
+            echo "::error file=dist/useful.css::Banneret i dist/useful.css er ikke v$VERSION. Kør npm run build."
+            exit 1
+          fi
+          if ! grep -qE "^## ${VERSION//./\\.}( |$)" CHANGELOG.md; then
+            echo "::error file=CHANGELOG.md::CHANGELOG.md mangler en post '## $VERSION'"
+            exit 1
+          fi
+
+      - name: dist is up to date
+        if: steps.exists.outputs.exists == 'false'
+        run: node scripts/build.mjs --check
+
+      - name: Token contrast (WCAG 2.2 AA)
+        if: steps.exists.outputs.exists == 'false'
+        run: node scripts/check-contrast.mjs
+
+      - name: Create tag
+        if: steps.exists.outputs.exists == 'false'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG"
+          echo "Tagget $TAG på $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
