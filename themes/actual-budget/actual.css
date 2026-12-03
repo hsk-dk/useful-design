@@ -61,6 +61,42 @@
 	--color-mobileAccountText: #446ea8; /* --color-action-strong */
 	--color-pillTextHighlighted: #446ea8; /* --color-action-strong */
 
+	/* Pinned: Actual derives these from the base theme, so on a phone in dark mode (Theme: System default) they would stay dark navy */
+	--color-cardBackground: #ffffff; /* --color-surface */
+	--color-tableBackground: #ffffff; /* --color-surface */
+	--color-tableRowBackgroundAlternate: #ffffff; /* --color-surface */
+	--color-settingsCardBackground: #ffffff; /* --color-surface */
+	--color-menuBackground: #ffffff; /* --color-surface */
+	--color-modalBackground: #ffffff; /* --color-surface */
+	--color-mobileNavBackground: #ffffff; /* --color-surface */
+	--color-tooltipBackground: #ffffff; /* --color-surface */
+	--color-formLabelBackground: #ffffff; /* --color-surface */
+	--color-formInputBackgroundSelected: #ffffff; /* --color-surface */
+	--color-formInputTextReadOnlySelection: #f9fafb; /* --color-surface-muted */
+	--color-formInputTextPlaceholderSelected: #425061; /* --color-text-muted */
+	--color-buttonNormalBackground: #ffffff; /* --color-surface */
+	--color-buttonNormalBackgroundHover: #f9fafb; /* --color-surface-muted */
+	--color-buttonNormalDisabledBackground: #ffffff; /* --color-surface */
+	--color-buttonNormalDisabledBorder: #d1d5db; /* --color-border-control */
+	--color-buttonNormalShadow: rgba(36, 49, 64, 0.2); /* --=rgba(36, 49, 64, 0.2) */
+	--color-buttonPrimaryShadow: rgba(36, 49, 64, 0.3); /* --=rgba(36, 49, 64, 0.3) */
+	--color-buttonPrimaryDisabledText: #ffffff; /* --color-on-action */
+	--color-buttonBareBackgroundHover: rgba(36, 49, 64, 0.1); /* --color-border */
+	--color-buttonBareBackgroundActive: rgba(36, 49, 64, 0.2); /* --=rgba(36, 49, 64, 0.2) */
+	--color-buttonMenuText: #cbd0d7; /* --color-on-night-muted */
+	--color-buttonMenuTextHover: #ffffff; /* --color-on-night */
+	--color-menuItemTextHeader: #446ea8; /* --color-action-strong */
+	--color-menuKeybindingText: #446ea8; /* --color-action-strong */
+	--color-noticeTextMenu: #15803d; /* --text-good */
+	--color-errorTextMenu: #b52b27; /* --text-bad */
+	--color-checkboxToggleDisabled: #d1d5db; /* --color-border-control */
+	--color-noteTagBackgroundHover: #c3d7f1; /* --heat-2 */
+	--color-sidebarItemBackgroundSelected: #2b4a78; /* --heat-5 */
+	--color-sidebarBackgroundFailedSubtle: rgba(181, 43, 39, 0.16); /* --=rgba(181, 43, 39, 0.16) */
+	--color-settingsNavItemBackgroundHover: #f9fafb; /* --color-surface-muted */
+	--color-mobileHeaderTextSubdued: rgba(255, 255, 255, 0.75); /* --=rgba(255, 255, 255, 0.75) */
+	--color-markdownNormal: rgba(68, 110, 168, 0.3); /* --=rgba(68, 110, 168, 0.3) */
+
 	/* Status: the text colours, not the bright fills, because Actual derives text from these */
 	--color-success: #15803d; /* --text-good */
 	--color-warning: #92400e; /* --text-warn */

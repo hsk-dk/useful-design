@@ -23,7 +23,7 @@ Fjern temaet ved at tømme feltet og trykke **Apply**.
 
 ## Hvad det ikke kan
 
-- **Kun lyst tema.** Mørk tilstand er ikke en del af Useful-udtrykket (se README i roden).
+- **Kun lyst tema.** Mørk tilstand er ikke en del af Useful-udtrykket (se README i roden). Temaet sætter alle de farver, der ellers følger grundtemaet, så det også ser lyst ud, når telefonen er i mørk tilstand og Theme står på System default. Det er afprøvet med Light og Dark.
 - **Kun farver og skrift.** Actual tager kun imod farver, tal og skriftnavne i én `:root`-blok: ingen `url()`, gradienter, skygger, radier eller afstande. Derfor er Useful-baggrundsfotoet, header-gradienten og de runde 14 px-hjørner ikke med. Actuals egne hjørner og afstande står, som de er.
 - **Ingen u-klasser.** Actual er et React-program med sin egen opmærkning. Temaet sætter Actuals farvevariabler til Useful-tokens, det bruger ikke `useful.css`.
 

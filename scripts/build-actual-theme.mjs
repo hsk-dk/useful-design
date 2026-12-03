@@ -18,6 +18,7 @@ const css = readFileSync(join(root, 'src', 'tokens.css'), 'utf8');
 const tokens = {};
 for (const m of css.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)) tokens[m[1]] = m[2].trim();
 const token = (name) => {
+	if (name.startsWith('=')) return name.slice(1); // a literal with no Useful token behind it (alpha shadows and overlays)
 	if (!(name in tokens)) throw new Error(`Unknown Useful token --${name}`);
 	return tokens[name];
 };
@@ -80,6 +81,42 @@ const groups = [
 		mobileNavItem: 'color-text-muted',
 		mobileAccountText: 'color-action-strong',
 		pillTextHighlighted: 'color-action-strong',
+	}],
+	['Pinned: Actual derives these from the base theme, so on a phone in dark mode (Theme: System default) they would stay dark navy', {
+		cardBackground: 'color-surface',
+		tableBackground: 'color-surface',
+		tableRowBackgroundAlternate: 'color-surface',
+		settingsCardBackground: 'color-surface',
+		menuBackground: 'color-surface',
+		modalBackground: 'color-surface',
+		mobileNavBackground: 'color-surface',
+		tooltipBackground: 'color-surface',
+		formLabelBackground: 'color-surface',
+		formInputBackgroundSelected: 'color-surface',
+		formInputTextReadOnlySelection: 'color-surface-muted',
+		formInputTextPlaceholderSelected: 'color-text-muted',
+		buttonNormalBackground: 'color-surface',
+		buttonNormalBackgroundHover: 'color-surface-muted',
+		buttonNormalDisabledBackground: 'color-surface',
+		buttonNormalDisabledBorder: 'color-border-control',
+		buttonNormalShadow: '=rgba(36, 49, 64, 0.2)',
+		buttonPrimaryShadow: '=rgba(36, 49, 64, 0.3)',
+		buttonPrimaryDisabledText: 'color-on-action',
+		buttonBareBackgroundHover: 'color-border',
+		buttonBareBackgroundActive: '=rgba(36, 49, 64, 0.2)',
+		buttonMenuText: 'color-on-night-muted',
+		buttonMenuTextHover: 'color-on-night',
+		menuItemTextHeader: 'color-action-strong',
+		menuKeybindingText: 'color-action-strong',
+		noticeTextMenu: 'text-good',
+		errorTextMenu: 'text-bad',
+		checkboxToggleDisabled: 'color-border-control',
+		noteTagBackgroundHover: 'heat-2',
+		sidebarItemBackgroundSelected: 'heat-5',
+		sidebarBackgroundFailedSubtle: '=rgba(181, 43, 39, 0.16)',
+		settingsNavItemBackgroundHover: 'color-surface-muted',
+		mobileHeaderTextSubdued: '=rgba(255, 255, 255, 0.75)',
+		markdownNormal: '=rgba(68, 110, 168, 0.3)',
 	}],
 	['Status: the text colours, not the bright fills, because Actual derives text from these', {
 		success: 'text-good',
@@ -279,7 +316,8 @@ function luminance(hex) {
 const ratio = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 const pairs = [
 	['text', 'background', 4.5], ['textSecondary', 'background', 4.5], ['textTertiary', 'backgroundPage', 4.5],
-	['textSecondary', 'backgroundHover', 4.5], ['pageTextSubdued', 'pageBackground', 4.5], ['tableTextSubdued', 'tableRowHeaderBackground', 4.5],
+	['text', 'cardBackground', 4.5], ['text', 'menuBackground', 4.5], ['text', 'buttonNormalBackground', 4.5], ['text', 'mobileNavBackground', 4.5],
+	['buttonMenuText', 'sidebarBackground', 4.5], ['textSecondary', 'backgroundHover', 4.5], ['pageTextSubdued', 'pageBackground', 4.5], ['tableTextSubdued', 'tableRowHeaderBackground', 4.5],
 	['sidebarTextPositive', 'sidebarBackground', 4.5], ['mobileNavItem', 'background', 4.5], ['accentText', 'background', 4.5], ['accentText', 'backgroundPage', 4.5],
 	['accentContrast', 'accent', 4.5], ['accentContrast', 'accentHover', 4.5], ['accentSubtleText', 'accentSubtle', 4.5],
 	['text', 'backgroundSelected', 4.5], ['accentBorder', 'background', 3],
