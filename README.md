@@ -2,7 +2,7 @@
 
 Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-komponenter** og **stilguiden**. Formålet er, at Running, Homelab-portalen, SparkSpend og clean.useful.dk ser ud og opfører sig som samme familie, uden at de skal bruge den samme teknologi.
 
-> Status: **udkast 0.8.0.** Beslutningerne er truffet ud fra en gennemgang af de fire apps (se `docs/decisions.md`). Running, homelab-portalen og SparkSpend bruger pakken (Running og portalen som npm-afhængighed fra et tag, låst med hash; SparkSpend som kopi af `dist/useful.css`). Overlap bruger det også (kopi, låst med checksum). clean.useful.dk mangler.
+> Status: **udkast 0.9.0.** Beslutningerne er truffet ud fra en gennemgang af de fire apps (se `docs/decisions.md`). Running, homelab-portalen og SparkSpend bruger pakken (Running og portalen som npm-afhængighed fra et tag, låst med hash; SparkSpend som kopi af `dist/useful.css`). Overlap bruger det også (kopi, låst med checksum). clean.useful.dk mangler.
 
 ## Hvad der er her
 
@@ -15,7 +15,8 @@ Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-kompo
 | `docs/charts.md` | Diagrammer: seriefarver og markører, domænefarver mod årsserier, tekstalternativ med kode, spring-til-indhold. |
 | `docs/migration.md` | Tjekliste pr. app. |
 | `docs/k5-forslag.md` | Forslag til ny konvention K5 i dashboardets `platform-conventions.md`. |
-| `scripts/` | `build.mjs` (samler filen), `check-contrast.mjs` (WCAG 2.2 AA), `check-version.mjs` (er en app bagud?). |
+| `scripts/` | `build.mjs` (samler filen), `check-contrast.mjs` (WCAG 2.2 AA), `check-version.mjs` (er en app bagud?), `build-actual-theme.mjs` (bygger og kontrollerer Actual-temaet). |
+| `themes/actual-budget/` | Tema til Actual Budget i Useful-udtrykket: `actual.css` (genereret fra tokens, indsættes i Actual) og en vejledning. |
 | `assets/` | Baggrundsfoto og logoer, også en hvid logoudgave (`useful-logo-light.svg`) til den blå header og flisen alene (`useful-mark.svg`), som `u-wordmark__mark` bruger. |
 
 ## Sådan tager en app den i brug
@@ -64,7 +65,7 @@ Semantisk versionering: **patch** for rettelser, **minor** for nye tokens eller 
 ## Ændringer
 
 1. Redigér i `src/`.
-2. `npm run build` (eller `node scripts/build.mjs`) samler `dist/useful.css` og `docs/useful.css`.
+2. `npm run build` samler `dist/useful.css` og `docs/useful.css` og bygger `themes/actual-budget/actual.css`.
 3. `npm run check` bygger i kontroltilstand og kører kontrastkontrollen. CI gør det samme og fejler, hvis `dist` er forældet eller en parring ikke består.
 4. Opdatér `CHANGELOG.md`. Brydende ændring øger hovedversionen.
 
