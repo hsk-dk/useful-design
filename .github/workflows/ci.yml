@@ -16,3 +16,5 @@ jobs:
         run: node scripts/build.mjs --check
       - name: Token contrast (WCAG 2.2 AA)
         run: node scripts/check-contrast.mjs
+      - name: Actual Budget theme is up to date, valid and readable
+        run: node scripts/build-actual-theme.mjs --check

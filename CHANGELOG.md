@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 (udkast)
+
+Ny mindre version. Ingen ændringer i `useful.css` ud over versionsnummeret: apps behøver ikke opgradere.
+
+- Nyt tema til Actual Budget: `themes/actual-budget/actual.css` med vejledning og skærmbilleder. Det sætter 203 af Actuals farvevariabler og skriften til Useful-tokens (papirgrå side, Useful-blå handling og fokus, natblå sidebjælke, mærkefarver, data- og seriefarver). Kun lyst tema.
+- Nyt script `scripts/build-actual-theme.mjs`, der bygger temaet fra `src/tokens.css`. `npm run build` bygger det, og `npm run check` (og CI og tag-workflowet) fejler, hvis det er forældet, hvis Actuals egen kontrol ville afvise det, eller hvis en af 40 parringer falder under WCAG 2.2 AA.
+
 ## 0.8.0 (udkast)
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.
