@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 (udkast)
+
+Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og bløde skift følger `prefers-reduced-motion` som før.
+
+- D16 er udvidet: hvad der må bevæge sig (svar på noget, brugeren selv gjorde), hvad der aldrig må (løkker undtagen indlæsning, pulserende status, farve som betydning, skjult indhold, der venter på animation), og at animation i JavaScript selv skal tjekke reduceret bevægelse.
+- `u-tab` og `u-header__link` skifter farve og kant blødt (`--duration-fast`, 150 ms). Det eneste, en app ser uden at vælge noget.
+- Ny `u-segmented` (`__option`): segmenteret valg med rigtige radioknapper, fx gitter eller liste. 44 px høj, 36 px med `u-pointer-aware` og mus.
+- Ny `u-indicator` til `u-tabs`, `u-header__nav` og `u-segmented`: markeringen glider til det valgte (`--duration-base`, 250 ms). Kun CSS (anchor positioning); uden understøttelse, i bundtabbaren og i høj kontrast står elementets egen faste markering, som før.
+- Ny `u-toast` i en `u-toast-region` (`__message`, `__action`, `__close`, `--leaving`): kort bekræftelse med højst én handling, fx Fortryd. Natblå med hvid tekst (samme parring som D31, 15,18 til 1, nu også i kontrastkontrollens navn). Opskrift med script i README.
+- Stilguiden viser de nye klasser, og fanerne og headeren i guiden bruger indikatoren.
+
 ## 0.9.0 (udkast)
 
 Ny mindre version. Ingen ændringer i `useful.css` ud over versionsnummeret: apps behøver ikke opgradere.

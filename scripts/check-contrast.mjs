@@ -76,7 +76,7 @@ const checks = [
 	['focus-outline', 'surface', UI, 'Focus outline on card'],
 	['focus-outline', 'surface-muted', UI, 'Focus outline on muted surface'],
 	['focus-outline', 'background', UI, 'Focus outline on page background'],
-	['on-night', 'night', TEXT, 'Night header, hero and footer text (D31)'],
+	['on-night', 'night', TEXT, 'Night header, hero, footer and toast text (D31, D16)'],
 	['on-night-muted', 'night', TEXT, 'Muted text on night (D31)'],
 	['night', 'surface', TEXT, 'Hero primary button: night text on white (D31)'],
 	['night', 'paper', TEXT, 'Hero primary button hover: night text on paper (D31)'],
