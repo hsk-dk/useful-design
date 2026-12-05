@@ -43,14 +43,14 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
 <header class="u-header">
   <div class="u-header__inner">
     <a class="u-header__brand" href="#top">Useful design</a>
-    <nav class="u-header__nav" aria-label="Sider">
-      <a class="u-header__link" href="#tokens">Tokens</a>
+    <nav class="u-header__nav u-indicator" aria-label="Sider">
+      <a class="u-header__link" href="#tokens" aria-current="page">Tokens</a>
       <a class="u-header__link" href="#komponenter">Komponenter</a>
       <a class="u-header__link" href="#data">Data</a>
       <a class="u-header__link" href="#tilgaengelighed">Tilgængelighed</a>
       <a class="u-header__link" href="#brug">Sådan bruges den</a>
     </nav>
-    <div class="u-header__actions"><span class="u-badge" id="ver">v0.1.0</span></div>
+    <div class="u-header__actions"><span class="u-badge" id="ver">v0.10.0</span></div>
   </div>
 </header>
 
@@ -79,7 +79,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
       <div class="u-card"><h3 class="u-h3">Skala</h3>
         <div class="g-scroll"><table><thead><tr><th>Token</th><th>Størrelse</th><th>Brug</th></tr></thead><tbody id="type-rows"></tbody></table></div></div>
       <div class="u-card"><h3 class="u-h3">Form og mål</h3>
-        <p class="u-text-muted">Hjørner <code>6 / 8 / 14 px</code> (knapper, felter og tiles, kort). Afstand <code>4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 px</code>. Indholdsbredde <code>800 / 960 / 1280 px</code>. Headerhøjde <code>64 px</code>. Klikmål <code>44 px</code>. Bevægelse <code>150 / 250 ms</code>.</p>
+        <p class="u-text-muted">Hjørner <code>6 / 8 / 14 px</code> (knapper, felter og tiles, kort). Afstand <code>4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 px</code>. Indholdsbredde <code>800 / 960 / 1280 px</code>. Headerhøjde <code>64 px</code>. Klikmål <code>44 px</code>. Bevægelse <code>150 / 250 ms</code> (<code>--duration-fast</code> til farve og kant, <code>--duration-base</code> til placering, ind og ud).</p>
         <p class="u-text-muted" style="margin-top:var(--space-2)"><b style="color:var(--color-text)">Skygge betyder "kan klikkes":</b> kun interaktive kort får <code>--shadow-small</code>. Statiske kort får <code>--shadow-card</code>.</p></div>
     </div>
   </section>
@@ -122,7 +122,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
       <div class="u-card"><h3 class="u-h3">WCAG 2.2 AA</h3><p class="u-text-muted">Tekst mindst 4,5 til 1, grafik og fokus mindst 3 til 1. Kontrollen kører i CI, og en ændring af et token fejler, hvis en parring ikke består.</p></div>
       <div class="u-card"><h3 class="u-h3">Tastatur og fokus</h3><p class="u-text-muted">Synlig fokus (2 px outline plus glød), spring-til-indhold først, logiske overskrifter og klikmål på mindst 44 px. Handlinger må ikke kun virke ved hover.</p></div>
       <div class="u-card"><h3 class="u-h3">Status</h3><p class="u-text-muted">Farve, form og tekst. Tekstetiketten er obligatorisk: Online, Offline, Ustabil, Vedligehold, Ukendt, Forældet.</p></div>
-      <div class="u-card"><h3 class="u-h3">Bevægelse</h3><p class="u-text-muted"><code>prefers-reduced-motion</code> respekteres af alle komponenter. Korte overgange, ingen dekorativ animation.</p></div>
+      <div class="u-card"><h3 class="u-h3">Bevægelse</h3><p class="u-text-muted">Kun det, brugeren selv gjorde, bevæger sig: et skift, en indikator, der glider, en toast. 150 til 250 ms. Ingen løkker (undtagen indlæsning), ingen pulserende status, aldrig farve som betydning. <code>prefers-reduced-motion</code> respekteres altid. Se D16.</p></div>
       <div class="u-card"><h3 class="u-h3">Dansk tone</h3><p class="u-text-muted">Korte, aktive sætninger. En knap siger præcis, hvad der sker. Fejl siger, hvad der gik galt og hvad man kan gøre, uden interne detaljer.</p></div>
       <div class="u-card"><h3 class="u-h3">Formater</h3><p class="u-text-muted">Ugen starter mandag, ISO-ugenumre, 24-timers ur, <span class="u-num">1.248,5 km</span>, "torsdag 12. november".</p></div>
     </div>
@@ -238,14 +238,32 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
 <button class="u-btn u-btn--secondary" type="button">Annuller</button>
 <button class="u-btn u-btn--danger" type="button">Slet</button>
 <button class="u-btn u-btn--primary" type="button" disabled>Deaktiveret</button>` },
-    { t: 'Faner i en side', n: 'Fyldte faner til visninger. Aktiv fane er fed, fyldt og understreget, markeret med aria-current.', h:
+    { t: 'Faner i en side', n: 'Fyldte faner til visninger. Aktiv fane er fed, fyldt og understreget, markeret med aria-current. Med u-indicator glider understregningen til den nye fane (D16). Klik for at prøve.', h:
 `<nav aria-label="Visning">
-  <ul class="u-tabs">
+  <ul class="u-tabs u-indicator">
     <li><a class="u-tab" href="?visning=oversigt" aria-current="page">Oversigt</a></li>
     <li><a class="u-tab" href="?visning=tjenester">Tjenester</a></li>
     <li><a class="u-tab" href="?visning=infrastruktur">Infrastruktur</a></li>
   </ul>
 </nav>` },
+    { t: 'Segmenteret valg', n: 'To til fem valg, hvor præcis ét gælder, fx gitter eller liste. Rigtige radioknapper, så tastaturet virker uden script. Med u-indicator glider markeringen (D16). Navnet står i en skjult legend.', h:
+`<fieldset class="u-segmented u-indicator">
+  <legend class="u-visually-hidden">Visning</legend>
+  <label class="u-segmented__option"><input type="radio" name="visning" value="gitter" checked>Gitter</label>
+  <label class="u-segmented__option"><input type="radio" name="visning" value="liste">Liste</label>
+  <label class="u-segmented__option"><input type="radio" name="visning" value="kalender">Kalender</label>
+</fieldset>` },
+    { t: 'Toast', n: 'Kort bekræftelse af noget, brugeren lige gjorde, højst én handling (fx Fortryd). Regionen med role="status" står direkte i body fra start; toasten tilføjes og fjernes med script (opskrift i README). Fejl hører til i u-notice.', h:
+`<button class="u-btn u-btn--secondary" type="button" data-g-toast>Slet ønske</button>
+
+<div class="u-toast-region" role="status" aria-live="polite">
+  <!-- Tilføjes af script: -->
+  <!-- <div class="u-toast">
+    <span class="u-toast__message">Ønsket er slettet.</span>
+    <button class="u-toast__action" type="button">Fortryd</button>
+    <button class="u-toast__action u-toast__close" type="button" aria-label="Luk">×</button>
+  </div> -->
+</div>` },
     { t: 'Kort og nøgletal', n: 'Kun interaktive kort har skygge. Hele kortet er ét klikmål via det strakte link. Et sekundært link i kortet får u-card__action, så kun det eget område er klikbart.', h:
 `<div class="u-card u-card--interactive">
   <h3 class="u-card__title"><a class="u-link" href="/wiki">Wiki</a></h3>
@@ -323,6 +341,34 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
     pre.appendChild(code); det.appendChild(sm); det.appendChild(pre); card.appendChild(det);
     host.appendChild(card);
   });
+
+  // The toast region must sit directly in body: u-panel's backdrop-filter would trap position: fixed.
+  document.body.appendChild(document.querySelector('.u-toast-region'));
+  // Demo only: move aria-current on click, and show a toast. Apps do this in their own framework.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('.u-tabs .u-tab, .u-header__link');
+    if (link) {
+      var group = link.closest('.u-tabs, .u-header__nav');
+      group.querySelectorAll('[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+      link.setAttribute('aria-current', 'page');
+      if (link.classList.contains('u-tab')) e.preventDefault();
+    }
+    if (e.target.closest('[data-g-toast]')) showToast('Ønsket er slettet.', 'Fortryd', function () { showToast('Ønsket er tilbage.'); });
+  });
+  function showToast(text, actionLabel, onAction) {
+    var region = document.querySelector('.u-toast-region');
+    var t = document.createElement('div'); t.className = 'u-toast';
+    var m = document.createElement('span'); m.className = 'u-toast__message'; m.textContent = text; t.appendChild(m);
+    function close() { t.classList.add('u-toast--leaving'); t.addEventListener('animationend', function () { t.remove(); }, { once: true }); }
+    if (actionLabel) { var a = document.createElement('button'); a.type = 'button'; a.className = 'u-toast__action'; a.textContent = actionLabel; a.onclick = function () { close(); onAction(); }; t.appendChild(a); }
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'u-toast__action u-toast__close'; x.setAttribute('aria-label', 'Luk'); x.textContent = '×'; x.onclick = close; t.appendChild(x);
+    region.appendChild(t);
+    var timer, left = actionLabel ? 8000 : 5000;
+    function start() { timer = setTimeout(close, left); }
+    t.addEventListener('pointerenter', function () { clearTimeout(timer); }); t.addEventListener('pointerleave', start);
+    t.addEventListener('focusin', function () { clearTimeout(timer); }); t.addEventListener('focusout', start);
+    start();
+  }
 
   function bars(id, vals, color) {
     var el = document.getElementById(id), mx = Math.max.apply(null, vals);

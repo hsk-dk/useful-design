@@ -2,7 +2,7 @@
 
 Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-komponenter** og **stilguiden**. Formålet er, at Running, Homelab-portalen, SparkSpend og clean.useful.dk ser ud og opfører sig som samme familie, uden at de skal bruge den samme teknologi.
 
-> Status: **udkast 0.9.0.** Beslutningerne er truffet ud fra en gennemgang af de fire apps (se `docs/decisions.md`). Running, homelab-portalen og SparkSpend bruger pakken (Running og portalen som npm-afhængighed fra et tag, låst med hash; SparkSpend som kopi af `dist/useful.css`). Overlap bruger det også (kopi, låst med checksum). clean.useful.dk mangler.
+> Status: **udkast 0.10.0.** Beslutningerne er truffet ud fra en gennemgang af de fire apps (se `docs/decisions.md`). Running, homelab-portalen og SparkSpend bruger pakken (Running og portalen som npm-afhængighed fra et tag, låst med hash; SparkSpend som kopi af `dist/useful.css`). Overlap bruger det også (kopi, låst med checksum). clean.useful.dk mangler.
 
 ## Hvad der er her
 
@@ -49,6 +49,45 @@ document.querySelectorAll('.u-card--spotlight').forEach(c => c.addEventListener(
   c.style.setProperty('--u-spot-x', (e.clientX - r.left) + 'px');
   c.style.setProperty('--u-spot-y', (e.clientY - r.top) + 'px');
 }));
+</script>
+```
+
+## Valgfrit: glidende indikator og toast (D16)
+
+**Indikator.** Sæt `u-indicator` på `u-tabs`, `u-header__nav` eller `u-segmented`. Markeringen glider til det element, der har `aria-current="page"`, `aria-selected="true"` eller en valgt radioknap. Det er kun CSS: appen flytter bare `aria-current`, som den gør i forvejen. Browsere uden anchor positioning, høj kontrast og bundtabbaren på telefon viser elementets egen faste markering.
+
+```html
+<ul class="u-tabs u-indicator"> … </ul>
+
+<fieldset class="u-segmented u-indicator">
+  <legend class="u-visually-hidden">Visning</legend>
+  <label class="u-segmented__option"><input type="radio" name="visning" value="gitter" checked>Gitter</label>
+  <label class="u-segmented__option"><input type="radio" name="visning" value="liste">Liste</label>
+</fieldset>
+```
+
+**Toast.** Én region direkte i `body` fra start (en forælder med `backdrop-filter`, som `u-panel`, fanger `position: fixed`). Toasten bekræfter noget, brugeren lige gjorde, med højst én handling. Den bliver, mens markøren eller fokus er på den. Fejl og ting, der skal læses, hører til i `u-notice`.
+
+```html
+<div class="u-toast-region" role="status" aria-live="polite"></div>
+<script>
+function toast(text, action) {            // action: { label: 'Fortryd', run() { … } }
+  const t = document.createElement('div'); t.className = 'u-toast';
+  t.innerHTML = '<span class="u-toast__message"></span>';
+  t.firstChild.textContent = text;
+  const close = () => { t.classList.add('u-toast--leaving'); t.addEventListener('animationend', () => t.remove(), { once: true }); };
+  if (action) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'u-toast__action'; b.textContent = action.label;
+    b.onclick = () => { close(); action.run(); }; t.append(b);
+  }
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'u-toast__action u-toast__close';
+  x.setAttribute('aria-label', 'Luk'); x.textContent = '×'; x.onclick = close; t.append(x);
+  document.querySelector('.u-toast-region').append(t);
+  let timer; const start = () => { timer = setTimeout(close, action ? 8000 : 5000); }; const stop = () => clearTimeout(timer);
+  t.addEventListener('pointerenter', stop); t.addEventListener('pointerleave', start);
+  t.addEventListener('focusin', stop); t.addEventListener('focusout', start);
+  start();
+}
 </script>
 ```
 
