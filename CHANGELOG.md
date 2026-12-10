@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.0 (udkast)
+
+Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og `u-grid` ser ud som før.
+
+- Ny `u-check` (`__hint`) med `u-checks` og `u-checks--grid`: afkrydsningsfelt og radioknap, hvor hele etiketten er klikmålet (44 px, 36 px med `u-pointer-aware` og mus). Boksen er `--check-size` (20 px) i handlingsfarven.
+- Ny `u-disclosure` til `details`/`summary`: overskriften er et fuldt klikmål med synligt fokus. Før var en native summary omkring 22 px høj, under WCAG 2.5.8.
+- Nye tokens `--check-size`, `--grid-min-narrow` (14rem), `--grid-min` (16rem) og `--grid-min-wide` (22rem). `u-grid` læser `--grid-min`, og ny `u-grid--wide` giver bredere kolonner til kort med formularer.
+- Foreslået af dashboardets panelreview af Opsætning (2026-12-10), hvor siden havde egne mål for afkrydsning, fold-ud og kortkolonner.
+- Stilguiden viser de nye klasser.
+
 ## 0.10.0 (udkast)
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og bløde skift følger `prefers-reduced-motion` som før.
