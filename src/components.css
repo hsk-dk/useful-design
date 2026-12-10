@@ -165,6 +165,38 @@
 .u-field__error { font-size: var(--text-xs); color: var(--text-bad); font-weight: var(--weight-medium); }
 .u-field--invalid .u-field__control { border-color: var(--color-error); }
 
+/* ---- Checkboxes and radios: the whole label is the target (44 px, 36 px with u-pointer-aware and a mouse).
+   <label class="u-check"><input type="checkbox" name="roller" value="familie"> Familie <span class="u-check__hint">(…)</span></label>
+   Group several in u-checks (a row that wraps) or u-checks u-checks--grid. -------------------------------- */
+.u-check {
+	display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+	min-height: var(--target-size); color: var(--color-text); cursor: pointer;
+}
+.u-check input { flex: none; width: var(--check-size); height: var(--check-size); margin: 0; accent-color: var(--color-action); cursor: inherit; }
+.u-check input:focus-visible { outline: 2px solid var(--color-focus-outline); outline-offset: 2px; }
+.u-check:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
+.u-check__hint { font-size: var(--text-sm); color: var(--color-text-muted); }
+.u-pointer-aware .u-check { min-height: var(--target-size-fine); }
+@media (pointer: coarse) { .u-pointer-aware .u-check { min-height: var(--target-size); } }
+.u-checks { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); min-width: 0; margin: 0; padding: 0; border: 0; }
+.u-checks > legend { width: 100%; padding: 0; margin-bottom: var(--space-1); }
+.u-checks--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min-narrow)), 1fr)); }
+
+/* ---- Disclosure: <details class="u-disclosure"><summary>Titel</summary>…</details>. Native, so it works without script.
+   The summary is a full-size target; the content opens below it without animation (D16 allows 250 ms, not required). ---- */
+.u-disclosure > summary {
+	display: flex; align-items: center; gap: var(--space-2);
+	min-height: var(--target-size); font-weight: var(--weight-medium); color: var(--color-text); cursor: pointer;
+	border-radius: var(--radius-small); list-style: none;
+}
+.u-disclosure > summary::-webkit-details-marker { display: none; }
+.u-disclosure > summary::before { content: "▸"; flex: none; width: 1em; color: var(--color-text-muted); }
+.u-disclosure[open] > summary::before { content: "▾"; }
+.u-disclosure > summary:focus-visible { outline: 2px solid var(--color-focus-outline); outline-offset: 2px; }
+.u-disclosure[open] > summary { margin-bottom: var(--space-2); }
+.u-pointer-aware .u-disclosure > summary { min-height: var(--target-size-fine); }
+@media (pointer: coarse) { .u-pointer-aware .u-disclosure > summary { min-height: var(--target-size); } }
+
 /* ---- States -------------------------------------------------------------- */
 .u-skeleton {
 	height: 0.875rem; border-radius: 4px;

@@ -176,6 +176,10 @@
 	--navigation-height: 64px;
 	--target-size: 2.75rem; /* 44px */
 	--target-size-fine: 2.25rem; /* 36px: only with .u-pointer-aware and a mouse (D25); WCAG 2.5.8 asks for 24px */
+	--check-size: 1.25rem; /* 20px: checkbox and radio box in u-check; the whole label is the target */
+	--grid-min-narrow: 14rem; /* narrowest column in u-checks--grid */
+	--grid-min: 16rem; /* narrowest column in u-grid */
+	--grid-min-wide: 22rem; /* narrowest column in u-grid--wide (cards with forms or several lines) */
 	--breakpoint-main: 768px; /* documented; media queries cannot use custom properties */
 
 	/* Motion (decided) */

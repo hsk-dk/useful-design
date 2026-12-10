@@ -54,6 +54,8 @@ document.querySelectorAll('.u-card--spotlight').forEach(c => c.addEventListener(
 
 ## Valgfrit: glidende indikator og toast (D16)
 
+**Afkrydsning og fold ud (0.11.0).** `u-check` på en `label` omkring en checkbox eller radioknap gør hele etiketten til klikmålet; `u-check__hint` forklarer et valg. Saml dem i `u-checks` (eller `u-checks u-checks--grid`), gerne som `fieldset` med `legend`. `u-disclosure` på `details` giver `summary` et fuldt klikmål. `u-grid--wide` giver bredere kortkolonner (`--grid-min-wide`).
+
 **Indikator.** Sæt `u-indicator` på `u-tabs`, `u-header__nav` eller `u-segmented`. Markeringen glider til det element, der har `aria-current="page"`, `aria-selected="true"` eller en valgt radioknap. Det er kun CSS: appen flytter bare `aria-current`, som den gør i forvejen. Browsere uden anchor positioning, høj kontrast og bundtabbaren på telefon viser elementets egen faste markering.
 
 ```html

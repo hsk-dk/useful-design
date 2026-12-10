@@ -264,6 +264,18 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
     <button class="u-toast__action u-toast__close" type="button" aria-label="Luk">×</button>
   </div> -->
 </div>` },
+    { t: 'Afkrydsning og radioknapper', n: 'Hele etiketten er klikmålet (44 px, 36 px med u-pointer-aware og mus). u-check__hint forklarer et valg, hvor navnet alene kan misforstås. Saml flere i en fieldset med legend.', h:
+`<fieldset class="u-checks">
+  <legend class="u-field__label">Hvem ser den</legend>
+  <label class="u-check"><input type="checkbox" name="roller" value="admin" checked> Admin</label>
+  <label class="u-check"><input type="checkbox" name="roller" value="familie" checked> Familie</label>
+  <label class="u-check"><input type="checkbox" name="roller" value="gaest"> Gæst <span class="u-check__hint">(alle, også uden login)</span></label>
+</fieldset>` },
+    { t: 'Fold ud', n: 'Indhold, man kun nogle gange skal bruge. Native details og summary, så det virker uden script. Overskriften er et fuldt klikmål.', h:
+`<details class="u-disclosure">
+  <summary>Komponenter (kun admin ser dem)</summary>
+  <p class="u-text-small">Server, database og worker.</p>
+</details>` },
     { t: 'Kort og nøgletal', n: 'Kun interaktive kort har skygge. Hele kortet er ét klikmål via det strakte link. Et sekundært link i kortet får u-card__action, så kun det eget område er klikbart.', h:
 `<div class="u-card u-card--interactive">
   <h3 class="u-card__title"><a class="u-link" href="/wiki">Wiki</a></h3>
