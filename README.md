@@ -17,6 +17,7 @@ Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-kompo
 | `docs/k5-forslag.md` | Forslag til ny konvention K5 i dashboardets `platform-conventions.md`. |
 | `scripts/` | `build.mjs` (samler filen), `check-contrast.mjs` (WCAG 2.2 AA), `check-version.mjs` (er en app bagud?), `build-actual-theme.mjs` (bygger og kontrollerer Actual-temaet). |
 | `themes/actual-budget/` | Tema til Actual Budget i Useful-udtrykket: `actual.css` (genereret fra tokens, indsættes i Actual) og en vejledning. |
+| `themes/authentik/` | Login-siden til Authentik i Useful-udtrykket: `authentik.css` (indsættes på brandet) og en vejledning. |
 | `assets/` | Baggrundsfoto og logoer, også en hvid logoudgave (`useful-logo-light.svg`) til den blå header og flisen alene (`useful-mark.svg`), som `u-wordmark__mark` bruger. |
 
 ## Sådan tager en app den i brug

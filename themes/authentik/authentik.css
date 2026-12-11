@@ -1,0 +1,105 @@
+/* Useful login til Authentik 2026.8. Bygget på useful-design v0.11.0 (kun lyst udtryk, D18).
+ * Baggrund, logo og favicon sættes i felterne på brandet, ikke her: Authentik giver filerne
+ * adresser, der udløber, så de kan ikke skrives ind i CSS.
+ * Arket gælder alle Authentik-elementer, også admin. Derfor sættes værdierne som variabler
+ * på login-elementet, og reglerne længere nede falder tilbage til standard uden for login. */
+
+ak-flow-executor {
+	--u-text: #243140;
+	--u-text-muted: #425061;
+	--u-action: #446ea8;
+	--u-action-hover: #3a5f90;
+	--u-border-control: #d1d5db;
+	--u-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--u-radius-small: 6px;
+	--u-radius-medium: 8px;
+	--u-radius-large: 14px;
+	--u-target: 2.75rem;
+	--u-logo-width: 260px;
+	--u-focus-ring: 0 0 0 3px rgba(107, 163, 255, 0.3);
+
+	--pf-global--primary-color--100: var(--u-action);
+	--pf-global--primary-color--200: var(--u-action-hover);
+	--pf-global--link--Color: var(--u-action);
+	--pf-global--link--Color--hover: var(--u-action-hover);
+	--pf-global--Color--100: var(--u-text);
+	--pf-global--FontFamily--sans-serif: var(--u-font);
+	--pf-global--FontFamily--heading--sans-serif: var(--u-font);
+
+	--ak-c-login__main--BackgroundColor: #ffffff;
+	--ak-c-login__main--Color: var(--u-text);
+	--ak-c-login__main--BoxShadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+	font-family: var(--u-font);
+	color: var(--u-text);
+}
+
+.pf-c-login__main {
+	border-radius: var(--u-radius-large, 0);
+}
+
+.pf-c-title {
+	font-family: var(--u-font, var(--pf-global--FontFamily--heading--sans-serif));
+	letter-spacing: -0.025em;
+}
+
+.pf-c-button {
+	--pf-c-button--BorderRadius: var(--u-radius-small, var(--pf-global--BorderRadius--sm));
+}
+
+.pf-c-button.pf-m-primary {
+	min-height: var(--u-target, auto);
+}
+
+/* Authentik gør selv top og sider gennemsigtige med !important. Derfor dobbelt klasse. */
+.pf-c-form-control.pf-c-form-control {
+	--pf-c-form-control--BorderTopColor: var(--u-border-control, transparent) !important;
+	--pf-c-form-control--BorderRightColor: var(--u-border-control, transparent) !important;
+	--pf-c-form-control--BorderLeftColor: var(--u-border-control, transparent) !important;
+	min-height: var(--u-target, auto);
+	border-radius: var(--u-radius-medium, 0);
+}
+
+.pf-c-button::after {
+	border-radius: var(--u-radius-small, var(--pf-global--BorderRadius--sm));
+}
+
+img.branding-logo {
+	max-width: var(--u-logo-width, 100%);
+	height: auto;
+}
+
+.pf-c-button:focus-visible,
+.pf-c-form-control:focus-visible {
+	outline: 2px solid var(--u-action, var(--pf-global--primary-color--100));
+	outline-offset: 1px;
+	box-shadow: var(--u-focus-ring, none);
+}
+
+/* Fotoet er højkant, og midten er ren tåge. Vis bunden med stranden, med en svag toning (som useful-design). */
+body:has(ak-flow-executor)::before {
+	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.12)), var(--ak-global--background-image) !important;
+	background-position: center, center bottom !important;
+	background-size: cover, cover !important;
+}
+
+/* Telefon: Authentik farver ellers hele skærmen som kortet. Lad fotoet ses omkring et afrundet kort. */
+@media (max-width: 35rem) {
+	.pf-c-login.pf-c-login {
+		--ak-c-login--BackgroundColorOverlay: transparent;
+	}
+
+	.pf-c-login__main.pf-c-login__main {
+		margin: 12px;
+		align-self: center;
+		height: auto;
+		min-height: 0;
+		border-radius: var(--u-radius-large, 0);
+		box-shadow: var(--ak-c-login__main--BoxShadow, 0 10px 30px rgba(0, 0, 0, 0.2));
+	}
+
+	.pf-c-login__footer.pf-c-login__footer {
+		color: #ffffff;
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+	}
+}
