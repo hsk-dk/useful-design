@@ -146,3 +146,32 @@ body::before {
 	body::before { display: none; }
 	html { background: #ffffff; }
 }
+
+/* ---------- Justeringer efter gennemsyn på den rigtige wiki ---------- */
+
+/* Brugerlinjen er ellers placeret absolut og skæres af i toppen af headeren */
+#dokuwiki__header #dokuwiki__usertools { position: static; width: auto; text-align: right; margin-bottom: 6px; }
+#dokuwiki__header .pad { padding: 10px 20px; }
+#dokuwiki__header div.breadcrumbs { border-bottom: 0; margin: 8px 0 0; }
+
+/* Besked og sidenavn holdes inden for kortets runde hjørner */
+.dokuwiki #dokuwiki__content > .pad > div.notify,
+.dokuwiki #dokuwiki__content > .pad > div.info,
+.dokuwiki #dokuwiki__content > .pad > div.success,
+.dokuwiki #dokuwiki__content > .pad > div.error { margin: 12px 16px 0; border-radius: 8px; }
+.dokuwiki #dokuwiki__content .pageId { margin: 0; padding: 10px 20px 0; text-align: right; }
+.dokuwiki #dokuwiki__content .pageId span { background: transparent; border: 0; box-shadow: none; padding: 0; font-size: 0.75rem; }
+
+/* Mermaid-diagrammer i Useful-farver */
+.dokuwiki .mermaid .node rect, .dokuwiki .mermaid .node polygon, .dokuwiki .mermaid .node circle, .dokuwiki .mermaid .node path { fill: #eff6ff !important; stroke: #446ea8 !important; }
+.dokuwiki .mermaid .cluster rect { fill: #f9fafb !important; stroke: #d1d5db !important; }
+.dokuwiki .mermaid .nodeLabel, .dokuwiki .mermaid .edgeLabel, .dokuwiki .mermaid .cluster-label, .dokuwiki .mermaid text { color: #243140 !important; font-family: var(--u-font) !important; }
+.dokuwiki .mermaid .edgeLabel, .dokuwiki .mermaid .edgeLabel p { background: #ffffff !important; }
+.dokuwiki .mermaid .flowchart-link, .dokuwiki .mermaid .edgePath path { stroke: #425061 !important; }
+
+/* Stien har sine egne streger i skabelonen, og brugerlinjen skal kunne være på én linje */
+#dokuwiki__header div.breadcrumbs div { border: 0; margin: 0; padding: 0; }
+@media (min-width: 800px) {
+	#dokuwiki__header .headings { width: 34%; }
+	#dokuwiki__header .tools { width: 66%; }
+}
