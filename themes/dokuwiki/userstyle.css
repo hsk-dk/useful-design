@@ -1,0 +1,295 @@
+/* Useful-udtrykket til DokuWiki (standardskabelonen). Bygget på useful-design v0.11.0, kun lyst udtryk.
+ * Læg filen som conf/userstyle.css. Den overlever opdateringer af DokuWiki. */
+
+:root {
+	--u-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--u-mono: 'SF Mono', Monaco, Inconsolata, 'Roboto Mono', Consolas, monospace;
+	--u-text: #243140;
+	--u-muted: #425061;
+	--u-action: #446ea8;
+	--u-action-hover: #3a5f90;
+	--u-border: rgba(36, 49, 64, 0.1);
+	--u-control: #d1d5db;
+	--u-surface: #ffffff;
+	--u-soft: #f9fafb;
+	--u-ring: 0 0 0 3px rgba(107, 163, 255, 0.3);
+}
+
+/* ---------- Side og foto (fast lag, så det også virker på iPhone) ---------- */
+html { background: #c9cfd8; }
+body {
+	background: transparent;
+	font-family: var(--u-font);
+	color: var(--u-text);
+}
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background:
+		linear-gradient(to bottom, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.12)),
+		url('/lib/tpl/dokuwiki/images/useful-background.jpg') center bottom / cover no-repeat;
+	pointer-events: none;
+}
+.dokuwiki { color: var(--u-text); line-height: 1.6; }
+.dokuwiki h1, .dokuwiki h2, .dokuwiki h3, .dokuwiki h4, .dokuwiki h5 {
+	font-family: var(--u-font);
+	color: var(--u-text);
+	letter-spacing: -0.025em;
+	line-height: 1.25;
+}
+
+/* ---------- Bredde ---------- */
+.dokuwiki .site { max-width: 1040px; }
+
+/* ---------- Header: mærke og søgning øverst, menu og bruger under, stien i bunden ---------- */
+#dokuwiki__header {
+	background: linear-gradient(to right, #3a5f90, #446ea8);
+	color: #ffffff;
+	box-shadow: 0 1px 2px rgba(36, 49, 64, 0.2);
+	border-radius: 14px;
+	margin: 16px 0;
+	padding: 0;
+	overflow: visible;
+}
+#dokuwiki__header .pad {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas:
+		'brand search'
+		'nav   user'
+		'trace trace';
+	align-items: center;
+	column-gap: 0;
+	padding: 0;
+}
+#dokuwiki__header .pad::before, #dokuwiki__header .pad::after { content: none; }
+#dokuwiki__header .tools, #dokuwiki__sitetools { display: contents; }
+#dokuwiki__header hr { display: none; }
+
+#dokuwiki__header .headings { grid-area: brand; float: none; width: auto; margin: 0; padding: 16px 0 16px 24px; }
+#dokuwiki__header .headings h1 { margin: 0; }
+#dokuwiki__header .headings h1 a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+#dokuwiki__header .headings h1 a span { font-size: 1.25rem; font-weight: 800; }
+/* Flisen fra Useful-logoet i hvid i stedet for wiki:logo.png */
+#dokuwiki__header .headings h1 img {
+	content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 200 150' fill='none' stroke='%23ffffff' stroke-linecap='square'%3E%3Crect x='45' y='45' width='190' height='140' stroke-width='16'/%3E%3Cpath d='M55 55L225 110M55 90L225 145M55 125L225 180M95 55V185M150 55V185' stroke-width='10'/%3E%3C/svg%3E");
+	width: 40px;
+	height: 30px;
+	margin: 0;
+	float: none;
+}
+
+#dokuwiki__header form.search { grid-area: search; float: none; margin: 0; padding-right: 24px; justify-self: end; }
+#dokuwiki__header form.search button { display: none; }
+#dokuwiki__header form.search div.no { display: flex; gap: 8px; }
+#dokuwiki__header form.search input.edit { width: 18rem; max-width: 100%; height: 36px; margin: 0; padding: 0 12px; }
+
+#dokuwiki__sitetools > ul, #dokuwiki__header .mobileTools { grid-area: nav; }
+#dokuwiki__usertools { grid-area: user; }
+#dokuwiki__header #dokuwiki__usertools { position: static; width: auto; float: none; }
+#dokuwiki__sitetools > ul, #dokuwiki__usertools ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 20px;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+#dokuwiki__usertools ul { justify-content: flex-end; }
+#dokuwiki__sitetools > ul { border-top: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 0 8px 24px; margin: 0; align-self: stretch; }
+#dokuwiki__usertools { border-top: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 24px 8px 0; align-self: stretch; display: flex; align-items: center; justify-content: flex-end; }
+#dokuwiki__sitetools li, #dokuwiki__usertools li { display: inline-flex; align-items: center; margin: 0; padding: 0; color: #ffffff; }
+#dokuwiki__sitetools a, #dokuwiki__usertools a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; }
+#dokuwiki__usertools li.user { opacity: 0.85; }
+#dokuwiki__usertools svg { fill: #ffffff; width: 16px; height: 16px; }
+#dokuwiki__header a:link, #dokuwiki__header a:visited, #dokuwiki__header a:hover { color: #ffffff; }
+#dokuwiki__header a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; box-shadow: none; }
+
+#dokuwiki__header div.breadcrumbs {
+	grid-area: trace;
+	margin: 0;
+	padding: 8px 24px;
+	border: 0;
+	border-radius: 0 0 14px 14px;
+	background: rgba(0, 0, 0, 0.14);
+	color: #ffffff;
+	font-size: 0.85em;
+}
+#dokuwiki__header div.breadcrumbs div { border: 0; margin: 0; padding: 0; }
+#dokuwiki__header div.breadcrumbs span, #dokuwiki__header div.breadcrumbs a { color: #ffffff; }
+
+/* ---------- Indhold på hvidt kort ---------- */
+.dokuwiki #dokuwiki__content > .pad,
+.dokuwiki #dokuwiki__aside > .pad {
+	background: var(--u-surface);
+	border: 1px solid var(--u-border);
+	border-radius: 14px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.dokuwiki #dokuwiki__content div.page { background: transparent; border: 0; box-shadow: none; color: var(--u-text); }
+.dokuwiki .pageId { color: var(--u-muted); }
+#dokuwiki__header div.breadcrumbs { border-top: 1px solid rgba(255, 255, 255, 0.25); margin-top: 10px; padding-top: 6px; color: #ffffff; }
+#dokuwiki__header div.breadcrumbs span, #dokuwiki__header div.breadcrumbs a { color: #ffffff; }
+.dokuwiki .docInfo { color: var(--u-muted); }
+.dokuwiki div.page h1 { border-bottom: 1px solid var(--u-control); padding-bottom: 8px; }
+.dokuwiki div.page h2 { border-bottom: 1px solid var(--u-border); padding-bottom: 4px; }
+
+/* ---------- Links ---------- */
+.dokuwiki a:link, .dokuwiki a:visited { color: var(--u-action); }
+.dokuwiki a:hover, .dokuwiki a:active { color: var(--u-action-hover); }
+.dokuwiki a.wikilink2:link, .dokuwiki a.wikilink2:visited { color: #b52b27; }
+#dokuwiki__header a:link, #dokuwiki__header a:visited, #dokuwiki__header a:hover { color: #ffffff; }
+
+/* ---------- Tabeller, kode, indholdsfortegnelse ---------- */
+.dokuwiki table.inline { border-collapse: collapse; }
+.dokuwiki table.inline th, .dokuwiki table.inline td { border: 1px solid var(--u-control); padding: 6px 10px; }
+.dokuwiki div.page table.inline th { background: var(--u-soft); font-weight: 600; }
+.dokuwiki code, .dokuwiki pre, .dokuwiki kbd { font-family: var(--u-mono); }
+.dokuwiki code { background: var(--u-soft); border-radius: 4px; }
+.dokuwiki pre {
+	background: var(--u-soft);
+	border: 1px solid var(--u-control);
+	border-radius: 8px;
+	box-shadow: none;
+	color: var(--u-text);
+}
+.dokuwiki pre code { background: transparent; }
+.dokuwiki #dw__toc { margin: 0 0 16px 20px; border: 1px solid var(--u-control); border-radius: 8px; overflow: hidden; background: var(--u-surface); }
+#dw__toc h3 { background: var(--u-soft); border: 0; }
+#dw__toc > div { background: var(--u-surface); border: 0; }
+
+/* ---------- Felter og knapper ---------- */
+.dokuwiki input, .dokuwiki select, .dokuwiki textarea, .dokuwiki button, .dokuwiki .button { font-family: var(--u-font); }
+.dokuwiki input[type=text], .dokuwiki input[type=password], .dokuwiki input[type=email], .dokuwiki input.edit, .dokuwiki select, .dokuwiki textarea {
+	border: 1px solid var(--u-control);
+	border-radius: 8px;
+	background: var(--u-surface);
+	color: var(--u-text);
+}
+.dokuwiki textarea.edit { font-family: var(--u-mono); }
+.dokuwiki button, .dokuwiki input[type=submit], .dokuwiki input[type=button], .dokuwiki input[type=reset], .dokuwiki a.button {
+	border: 1px solid var(--u-control);
+	border-radius: 6px;
+	background: var(--u-surface);
+	color: var(--u-text);
+	text-shadow: none;
+}
+.dokuwiki button[type=submit], .dokuwiki input[type=submit] { background: var(--u-action); border-color: var(--u-action); color: #ffffff; }
+.dokuwiki button[type=submit]:hover, .dokuwiki input[type=submit]:hover { background: var(--u-action-hover); }
+.dokuwiki input:focus-visible, .dokuwiki select:focus-visible, .dokuwiki textarea:focus-visible, .dokuwiki button:focus-visible, .dokuwiki a:focus-visible {
+	outline: 2px solid var(--u-action);
+	outline-offset: 1px;
+	box-shadow: var(--u-ring);
+}
+#dokuwiki__header form.search button { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); color: #ffffff; }
+.dokuwiki fieldset { border: 1px solid var(--u-control); border-radius: 8px; }
+
+/* ---------- Inde i kortet: luft hele vejen rundt ---------- */
+.dokuwiki #dokuwiki__content > .pad > div.notify,
+.dokuwiki #dokuwiki__content > .pad > div.info,
+.dokuwiki #dokuwiki__content > .pad > div.success,
+.dokuwiki #dokuwiki__content > .pad > div.error { margin: 12px 16px 0; border-radius: 8px; }
+.dokuwiki #dokuwiki__content .pageId { float: none; margin: 0; padding: 12px 24px 0; text-align: right; }
+.dokuwiki #dokuwiki__content .pageId span { background: transparent; border: 0; box-shadow: none; padding: 0; font-size: 0.75rem; }
+.dokuwiki #dokuwiki__content div.page { padding: 8px 32px 24px; margin: 0; }
+.dokuwiki #dokuwiki__content .docInfo {
+	margin: 0 32px;
+	padding: 12px 0 16px;
+	border-top: 1px solid var(--u-border);
+	text-align: right;
+	font-size: 0.75rem;
+	line-height: 1.5;
+}
+
+/* ---------- Knapper: kun hovedhandlingen er blå ---------- */
+.dokuwiki button[type=submit], .dokuwiki input[type=submit] { background: var(--u-surface); border-color: var(--u-control); color: var(--u-text); }
+.dokuwiki button[type=submit]:hover, .dokuwiki input[type=submit]:hover { background: var(--u-soft); }
+.dokuwiki button[name='do[save]'], .dokuwiki #dw__login button[type=submit], .dokuwiki .search-results-form button[type=submit] { background: var(--u-action); border-color: var(--u-action); color: #ffffff; }
+.dokuwiki button[name='do[save]']:hover, .dokuwiki #dw__login button[type=submit]:hover, .dokuwiki .search-results-form button[type=submit]:hover { background: var(--u-action-hover); }
+.dokuwiki .secedit button { font-size: 0.75rem; color: var(--u-muted); }
+
+/* ---------- Sideværktøjer ---------- */
+#dokuwiki__pagetools ul { background: var(--u-surface); border: 1px solid var(--u-border); border-radius: 8px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+#dokuwiki__pagetools ul li a svg { fill: var(--u-muted); }
+#dokuwiki__pagetools ul li a:hover svg, #dokuwiki__pagetools ul li a:focus svg { fill: var(--u-action); }
+@media (min-width: 1140px) {
+	#dokuwiki__pagetools { transform: translateX(10px); }
+}
+
+/* ---------- Fod: kun licensen, ingen mærkater ---------- */
+#dokuwiki__footer { background: transparent; margin: 16px 0; }
+#dokuwiki__footer .pad { padding: 0; color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+#dokuwiki__footer .license, #dokuwiki__footer .license a { color: #ffffff; }
+#dokuwiki__footer .buttons { display: none; }
+
+/* Mermaid-diagrammer i Useful-farver */
+.dokuwiki .mermaid .node rect, .dokuwiki .mermaid .node polygon, .dokuwiki .mermaid .node circle, .dokuwiki .mermaid .node path { fill: #eff6ff !important; stroke: #446ea8 !important; }
+.dokuwiki .mermaid .cluster rect { fill: #f9fafb !important; stroke: #d1d5db !important; }
+.dokuwiki .mermaid .nodeLabel, .dokuwiki .mermaid .edgeLabel, .dokuwiki .mermaid .cluster-label, .dokuwiki .mermaid text { color: #243140 !important; font-family: var(--u-font) !important; }
+.dokuwiki .mermaid .edgeLabel, .dokuwiki .mermaid .edgeLabel p { background: #ffffff !important; }
+.dokuwiki .mermaid .flowchart-link, .dokuwiki .mermaid .edgePath path { stroke: #425061 !important; }
+
+/* ---------- Smalle skærme ---------- */
+@media (max-width: 800px) {
+	#dokuwiki__header .pad {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'brand' 'search' 'nav' 'user' 'trace';
+	}
+	#dokuwiki__header .headings { padding: 14px 16px 10px; text-align: left; }
+	#dokuwiki__header form.search { padding: 0 16px 8px; width: auto; justify-self: stretch; }
+	#dokuwiki__header form.search input.edit { width: 100%; }
+	#dokuwiki__sitetools > ul { padding-left: 16px; }
+	#dokuwiki__header .mobileTools { margin: 0; float: none; }
+	#dokuwiki__header .mobileTools select { width: 100%; height: 36px; }
+	#dokuwiki__usertools { justify-content: flex-start; padding: 8px 16px; }
+	#dokuwiki__usertools ul { justify-content: flex-start; }
+	#dokuwiki__header div.breadcrumbs { padding: 8px 16px; }
+	.dokuwiki #dokuwiki__content div.page { padding: 8px 18px 18px; }
+	.dokuwiki #dokuwiki__content .docInfo { margin: 0 18px; }
+	.dokuwiki #dw__toc { margin-left: 0; }
+}
+
+/* Telefon: menu og brugerhandlinger ligger i rullelisten Værktøjer */
+@media (max-width: 480px) {
+	#dokuwiki__header .pad { grid-template-areas: 'brand' 'search' 'nav' 'trace'; }
+	#dokuwiki__sitetools > ul, #dokuwiki__usertools, #dokuwiki__header #dokuwiki__usertools { display: none; }
+	#dokuwiki__header .mobileTools { display: block; padding: 0 16px 12px; }
+	#dokuwiki__header .mobileTools div.no { display: flex; gap: 8px; }
+	#dokuwiki__header .mobileTools button { height: 36px; min-width: 44px; }
+}
+@media (min-width: 481px) {
+	#dokuwiki__header .mobileTools { display: none; }
+}
+
+/* Spring-til-indhold vises først, når den får fokus */
+#dokuwiki__header .headings ul.skip { position: absolute !important; left: -9999px !important; right: auto !important; }
+#dokuwiki__header .headings ul.skip:focus-within { left: 16px !important; top: 4px !important; }
+
+/* Mellembredder: gør plads til sideværktøjerne, så de ikke ryger ud over kanten */
+@media (min-width: 481px) and (max-width: 1139px) {
+	.dokuwiki .site { padding-left: 56px; padding-right: 56px; }
+}
+
+@media print {
+	body::before { display: none; }
+	html { background: #ffffff; }
+}
+
+/* ---------- Sidste finpudsning ---------- */
+
+/* Sideværktøjer: ikonerne skal kunne ses */
+.dokuwiki #dokuwiki__pagetools div.tools ul li a svg { fill: var(--u-muted); }
+.dokuwiki #dokuwiki__pagetools div.tools ul li a:hover svg, .dokuwiki #dokuwiki__pagetools div.tools ul li a:focus svg { fill: var(--u-action); }
+
+/* Læsbar grå (D3): uddrag i søgning og sidenavn */
+.dokuwiki dd.snippet, .dokuwiki #dokuwiki__content .pageId span { color: var(--u-muted); }
+
+/* "Redigér" ved hvert afsnit: stille, tydelig ved mus eller tastatur */
+.dokuwiki .secedit button { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+.dokuwiki .secedit button:hover, .dokuwiki .secedit button:focus-visible { background: var(--u-soft); border-color: var(--u-control); color: var(--u-action); }
+
+/* Diagrammer fylder ellers mere end teksten omkring dem */
+.dokuwiki .mermaid svg { zoom: 0.8; }

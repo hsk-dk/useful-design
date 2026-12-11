@@ -1,5 +1,10 @@
 # Changelog
 
+## Uden ny version
+
+- Nyt tema `themes/authentik/` til Authentiks login-side (2026.8). Pakken og `dist/useful.css` er uændret.
+- Nyt tema `themes/dokuwiki/` til DokuWikis standardskabelon.
+
 ## 0.11.0 (udkast)
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og `u-grid` ser ud som før.
