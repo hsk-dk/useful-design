@@ -277,3 +277,19 @@ body::before {
 	body::before { display: none; }
 	html { background: #ffffff; }
 }
+
+/* ---------- Sidste finpudsning ---------- */
+
+/* Sideværktøjer: ikonerne skal kunne ses */
+.dokuwiki #dokuwiki__pagetools div.tools ul li a svg { fill: var(--u-muted); }
+.dokuwiki #dokuwiki__pagetools div.tools ul li a:hover svg, .dokuwiki #dokuwiki__pagetools div.tools ul li a:focus svg { fill: var(--u-action); }
+
+/* Læsbar grå (D3): uddrag i søgning og sidenavn */
+.dokuwiki dd.snippet, .dokuwiki #dokuwiki__content .pageId span { color: var(--u-muted); }
+
+/* "Redigér" ved hvert afsnit: stille, tydelig ved mus eller tastatur */
+.dokuwiki .secedit button { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+.dokuwiki .secedit button:hover, .dokuwiki .secedit button:focus-visible { background: var(--u-soft); border-color: var(--u-control); color: var(--u-action); }
+
+/* Diagrammer fylder ellers mere end teksten omkring dem */
+.dokuwiki .mermaid svg { zoom: 0.8; }
