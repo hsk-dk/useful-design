@@ -56,6 +56,16 @@ document.querySelectorAll('.u-card--spotlight').forEach(c => c.addEventListener(
 
 ## Valgfrit: glidende indikator og toast (D16)
 
+**Bundtabbar med ikoner og én handling (0.12.0, D33).** Sæt `u-header__icon` (en `svg` med `aria-hidden="true"`) først i hvert `u-header__link`, så står ikonet over etiketten i bundtabbaren på telefon. Appens hovedhandling kan stå som et link med `u-header__link--action`; den får en hvid skive bag ikonet i tabbaren og ser ud som en headerknap på store skærme. Højst én.
+
+```html
+<nav class="u-header__nav u-header__nav--tabbar u-indicator" aria-label="Hovedmenu">
+  <a class="u-header__link" href="/" aria-current="page"><svg class="u-header__icon" aria-hidden="true" …></svg>Min seddel</a>
+  <a class="u-header__link u-header__link--action" href="/nyt"><svg class="u-header__icon" aria-hidden="true" …></svg>Nyt ønske</a>
+  <a class="u-header__link" href="/familie"><svg class="u-header__icon" aria-hidden="true" …></svg>Familien</a>
+</nav>
+```
+
 **Afkrydsning og fold ud (0.11.0).** `u-check` på en `label` omkring en checkbox eller radioknap gør hele etiketten til klikmålet; `u-check__hint` forklarer et valg. Saml dem i `u-checks` (eller `u-checks u-checks--grid`), gerne som `fieldset` med `legend`. `u-disclosure` på `details` giver `summary` et fuldt klikmål. `u-grid--wide` giver bredere kortkolonner (`--grid-min-wide`).
 
 **Indikator.** Sæt `u-indicator` på `u-tabs`, `u-header__nav` eller `u-segmented`. Markeringen glider til det element, der har `aria-current="page"`, `aria-selected="true"` eller en valgt radioknap. Det er kun CSS: appen flytter bare `aria-current`, som den gør i forvejen. Browsere uden anchor positioning, høj kontrast og bundtabbaren på telefon viser elementets egen faste markering.

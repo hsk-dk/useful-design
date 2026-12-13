@@ -223,6 +223,17 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
     </div>
   </div>
 </header>` },
+    { t: 'Appheader med ikoner og én handling', n: 'D33: appens hovedhandling som et link med u-header__link--action (højst én), og et ikon (u-header__icon, D14) i hvert link. På store skærme står ikonet ved etiketten og handlingen som en headerknap. Med u-header__nav--tabbar står ikonet over etiketten i bundtabbaren på telefon, og handlingens ikon i en hvid skive.', demo: 'bare', wide: true, h:
+`<header class="u-header u-header--night">
+  <div class="u-header__inner">
+    <a class="u-header__brand" href="/">Ønskeseddel</a>
+    <nav class="u-header__nav u-indicator" aria-label="Hovedmenu">
+      <a class="u-header__link" href="#" aria-current="page"><svg class="u-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Min seddel</a>
+      <a class="u-header__link u-header__link--action" href="#"><svg class="u-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nyt ønske</a>
+      <a class="u-header__link" href="#"><svg class="u-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg>Familien</a>
+    </nav>
+  </div>
+</header>` },
     { t: 'Hvid appheader', n: 'Til login og offentlige sider (D1, D29), fx et delt link. Samme opbygning som den blå header, med klassen u-header--light. Brug assets/useful-logo.svg som logo. Kan ikke kombineres med bundtabbar.', demo: 'bare', wide: true, h:
 `<header class="u-header u-header--light">
   <div class="u-header__inner">
