@@ -5,6 +5,18 @@
 - Nyt tema `themes/authentik/` til Authentiks login-side (2026.8). Pakken og `dist/useful.css` er uændret.
 - Nyt tema `themes/dokuwiki/` til DokuWikis standardskabelon.
 
+## 0.12.0 (udkast)
+
+Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, men rettelserne af bundtabbaren gælder alle, der bruger den.
+
+- Ny beslutning D33: én fremhævet handling i navigationen.
+- Ny `u-header__icon`: et 24 px SVG-ikon i et headerlink (D14). Ved siden af etiketten i headeren, over den i bundtabbaren på telefon.
+- Ny `u-header__link--action`: appens hovedhandling (fx "Nyt ønske") som et link i navigationen. Ser ud som en headerknap på store skærme; i bundtabbaren står ikonet i en hvid skive.
+- Rettet: bundtabbaren kunne ligge under sidens indhold, når headeren eller indholdet havde sin egen stablingskontekst (fx `view-transition-name`). Så kunne man hverken se eller trykke på menuen på lange sider. Headeren løftes nu over indholdet, når den har en bundtabbar.
+- Rettet: bundtabbaren holder afstand til iPhones hjemmelinje (`safe-area-inset-bottom`), og med `u-header--night` er den natblå som headeren i stedet for den lysere gradient.
+- Kontrastkontrollen har tre nye parringer (handlingsikon i skiven, også på natblå, og etiketter på natblå).
+- Foreslået af Ønskeseddel efter de første brugeres feedback (2026-12-13).
+
 ## 0.11.0 (udkast)
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og `u-grid` ser ud som før.
