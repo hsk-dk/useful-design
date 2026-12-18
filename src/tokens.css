@@ -180,7 +180,7 @@
 	--grid-min-narrow: 14rem; /* narrowest column in u-checks--grid */
 	--grid-min: 16rem; /* narrowest column in u-grid */
 	--grid-min-wide: 22rem; /* narrowest column in u-grid--wide (cards with forms or several lines) */
-	--breakpoint-main: 768px; /* documented; media queries cannot use custom properties */
+	--breakpoint-main: 40rem; /* 640px: where the tab bar, toast and indicator switch to phone layout. Documented only; media queries cannot use custom properties */
 
 	/* Motion (decided) */
 	--duration-fast: 150ms;
