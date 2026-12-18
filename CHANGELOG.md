@@ -5,6 +5,17 @@
 - Nyt tema `themes/authentik/` til Authentiks login-side (2026.8). Pakken og `dist/useful.css` er uændret.
 - Nyt tema `themes/dokuwiki/` til DokuWikis standardskabelon.
 
+## 0.12.1
+
+Rettelse. Ingen nye klasser og ingen brydende ændringer, men felter og deres tekst ser lidt anderledes ud i alle apps.
+
+- Rettet: tekst i `u-field__control` (`input`, `select`, `textarea`) er nu 16 px (`--text-md`). Før arvede feltet 14 px, og iOS Safari zoomer siden ind, når et felt under 16 px får fokus.
+- `u-field__hint` og `u-field__error` er 14 px (`--text-sm`) i stedet for 12 px: fejlen er det, man skal læse.
+- Systemet følger sin egen regel om tokens: `u-field` har `gap: var(--space-2)` (8 px, før 6 px), og `u-notice__level` bruger `--text-xs` (12 px, før 13 px).
+- `--breakpoint-main` er 40rem (640 px) i stedet for 768 px, så tokenet siger det samme som bundtabbaren, toasten og indikatoren. Ingen app læser tokenet.
+- Stilguiden viser et tekstområde under Felter.
+- Fra panelreviewet af useful-design (2026-12-18).
+
 ## 0.12.0 (udkast)
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, men rettelserne af bundtabbaren gælder alle, der bruger den.

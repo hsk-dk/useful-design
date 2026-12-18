@@ -311,7 +311,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
 <div class="u-notice u-notice--info" role="status"><b class="u-notice__level">Information</b><span>Vedligehold lørdag kl. 10.</span></div>
 <div class="u-notice u-notice--warning" role="status"><b class="u-notice__level">Advarsel</b><span>Certifikatet udløber om 9 dage.</span></div>
 <div class="u-notice u-notice--error" role="alert"><b class="u-notice__level">Fejl</b><span>Kunne ikke hente status. Prøv igen om lidt.</span></div>` },
-    { t: 'Felter', n: 'Label altid synlig. Fejl kobles til feltet med aria-describedby.', demo: 'stack', h:
+    { t: 'Felter', n: 'Label altid synlig. Fejl kobles til feltet med aria-describedby. Teksten i feltet er 16 px, så iPhone ikke zoomer ind, når man trykker i det; hjælpe- og fejltekst er 14 px.', demo: 'stack', h:
 `<div class="u-field">
   <label class="u-field__label" for="soeg">Søg i tjenester</label>
   <input class="u-field__control" id="soeg" type="text" aria-describedby="soeg-hint">
@@ -322,6 +322,11 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
   <label class="u-field__label" for="dato">Dato</label>
   <input class="u-field__control" id="dato" type="text" aria-invalid="true" aria-describedby="dato-fejl">
   <span class="u-field__error" id="dato-fejl">Skriv datoen som 2026-11-12.</span>
+</div>
+
+<div class="u-field">
+  <label class="u-field__label" for="note">Note</label>
+  <textarea class="u-field__control" id="note" rows="3"></textarea>
 </div>` },
     { t: 'Tilstande', n: 'Indlæser, tom, fejl og forældet er altid designet. Tom tilstand siger, hvad der sker næste gang.', demo: 'stack', h:
 `<p class="u-loading" role="status"><span class="u-loading__spinner" aria-hidden="true"></span>Indlæser madplan …</p>
