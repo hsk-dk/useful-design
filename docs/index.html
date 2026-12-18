@@ -42,7 +42,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
 
 <header class="u-header">
   <div class="u-header__inner">
-    <a class="u-header__brand" href="#top">Useful design</a>
+    <a class="u-wordmark" href="#top"><span class="u-wordmark__mark"></span><span class="u-wordmark__name">Useful</span><span class="u-wordmark__app">Design</span></a>
     <nav class="u-header__nav u-indicator" aria-label="Sider">
       <a class="u-header__link" href="#tokens" aria-current="page">Tokens</a>
       <a class="u-header__link" href="#komponenter">Komponenter</a>
@@ -50,7 +50,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
       <a class="u-header__link" href="#tilgaengelighed">Tilgængelighed</a>
       <a class="u-header__link" href="#brug">Sådan bruges den</a>
     </nav>
-    <div class="u-header__actions"><span class="u-badge" id="ver">v0.10.0</span></div>
+    <div class="u-header__actions"><span class="u-badge" id="ver">v0.14.0</span></div>
   </div>
 </header>
 
@@ -175,7 +175,8 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
     ['--color-action-hover', 'Hover', 'var(--color-action-hover)', '#3A5F90 · 6,52 til 1'],
     ['--color-action', 'Kun udfyldning og glød', 'var(--color-action)', '#6BA3FF · 2,53 til 1'],
     ['--color-focus-outline', 'Fokus-outline', 'var(--color-focus-outline)', '#446EA8 · 5,20 til 1'],
-    ['--header-gradient', 'Appheader', 'var(--header-gradient)', '#3A5F90 → #446EA8']
+    ['--color-night', 'Appheader (D35)', 'var(--color-night)', '#16263F · 15,18 til 1 med hvid'],
+    ['--header-gradient', 'Gammel header (udfases)', 'var(--header-gradient)', '#3A5F90 → #446EA8']
   ]);
   swatches('sw-status', [
     ['--color-success', 'Succes', 'var(--color-success)', '#10B981 + mørk tekst'],
@@ -209,10 +210,10 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
   rows.forEach(function (r) { var tr = document.createElement('tr'); tr.innerHTML = '<td><code>' + r[0] + '</code></td><td class="u-num">' + r[1] + '</td><td>' + r[2] + '</td>'; tb.appendChild(tr); });
 
   var comps = [
-    { t: 'Appheader', n: 'Én dyb blå header til alle apps. Primær navigation som understregede links, højst fem. Tilføj u-header__nav--tabbar, så navigationen på telefon bliver en bundtabbar. Brug assets/useful-logo-light.svg som logo på den blå baggrund.', demo: 'bare', wide: true, h:
+    { t: 'Appheader', n: 'D35: én natblå header med ordmærket til alle apps. Primær navigation som understregede links, højst fem. Tilføj u-header__nav--tabbar, så navigationen på telefon bliver en bundtabbar. Den blå gradient fra D1 findes som u-header--gradient og udfases.', demo: 'bare', wide: true, h:
 `<header class="u-header">
   <div class="u-header__inner">
-    <a class="u-header__brand" href="/">Running</a>
+    <a class="u-wordmark" href="/"><span class="u-wordmark__mark"></span><span class="u-wordmark__name">Useful</span><span class="u-wordmark__app">Running</span></a>
     <nav class="u-header__nav" aria-label="Hovednavigation">
       <a class="u-header__link" href="/" aria-current="page">Nu</a>
       <a class="u-header__link" href="/uge">Uge</a>
@@ -224,7 +225,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
   </div>
 </header>` },
     { t: 'Appheader med ikoner og én handling', n: 'D33: appens hovedhandling som et link med u-header__link--action (højst én), og et ikon (u-header__icon, D14) i hvert link. På store skærme står ikonet ved etiketten og handlingen som en headerknap. Med u-header__nav--tabbar står ikonet over etiketten i bundtabbaren på telefon, og handlingens ikon i en hvid skive.', demo: 'bare', wide: true, h:
-`<header class="u-header u-header--night">
+`<header class="u-header">
   <div class="u-header__inner">
     <a class="u-header__brand" href="/">Ønskeseddel</a>
     <nav class="u-header__nav u-indicator" aria-label="Hovedmenu">
@@ -244,7 +245,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
     </nav>
   </div>
 </header>` },
-    { t: 'Knapper', n: 'Primær er flad #446EA8. Højst én primær pr. område. Alle knapper er mindst 44 px høje, også i tabeller (D21). En datatæt app kan sætte <code>u-pointer-aware</code> på <code>body</code>: så er målet 36 px med mus og 44 px med finger (D25).', h:
+    { t: 'Knapper', n: 'Primær er flad #446EA8. Højst én primær pr. område. Alle knapper er mindst 44 px høje, også i tabeller (D21). En datatæt app kan sætte <code>u-pointer-aware</code> på <code>body</code>: så er målet 36 px med mus og 44 px med finger (D25). Knappen giver lidt efter, mens man trykker (D37), men ikke under reduceret bevægelse.', h:
 `<button class="u-btn u-btn--primary" type="button">Gem ændringer</button>
 <button class="u-btn u-btn--secondary" type="button">Annuller</button>
 <button class="u-btn u-btn--danger" type="button">Slet</button>
@@ -264,7 +265,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
   <label class="u-segmented__option"><input type="radio" name="visning" value="liste">Liste</label>
   <label class="u-segmented__option"><input type="radio" name="visning" value="kalender">Kalender</label>
 </fieldset>` },
-    { t: 'Toast', n: 'Kort bekræftelse af noget, brugeren lige gjorde, højst én handling (fx Fortryd). Regionen med role="status" står direkte i body fra start; toasten tilføjes og fjernes med script (opskrift i README). Fejl hører til i u-notice.', h:
+    { t: 'Toast', n: 'Kort bekræftelse af noget, brugeren lige gjorde, højst én handling (fx Fortryd). Regionen med role="status" står direkte i body fra start; toasten tilføjes og fjernes med script: toast() i useful.js (D36) eller opskriften i README. Fejl hører til i u-notice.', h:
 `<button class="u-btn u-btn--secondary" type="button" data-g-toast>Slet ønske</button>
 
 <div class="u-toast-region" role="status" aria-live="polite">
@@ -366,8 +367,9 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
   </table>
 </div>
 <p class="u-table-scroll__hint">Rul sidelæns for at se hele tabellen.</p>` },
-    { t: 'Bekræftelse', n: 'D34: kun når handlingen ikke kan fortrydes (ellers toast med Fortryd). Native dialog med showModal(): fokus fanges, Escape lukker. Knapperne siger, hvad der sker. Opskrift i README.', h:
+    { t: 'Bekræftelse', n: 'D34: kun når handlingen ikke kan fortrydes (ellers toast med Fortryd). Native dialog med showModal(): fokus fanges, Escape lukker. Knapperne siger, hvad der sker. confirmDialog() i useful.js (D36) bygger dialogen selv eller bruger en fra siden.', h:
 `<button class="u-btn u-btn--danger" type="button" data-g-dialog="g-slet">Slet træning</button>
+<button class="u-btn u-btn--secondary" type="button" data-g-confirm>Spørg med confirmDialog()</button>
 
 <dialog class="u-dialog" id="g-slet" aria-labelledby="g-slet-titel" aria-describedby="g-slet-tekst">
   <form method="dialog">
@@ -432,30 +434,7 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
       link.setAttribute('aria-current', 'page');
       if (link.classList.contains('u-tab')) e.preventDefault();
     }
-    var opener = e.target.closest('[data-g-dialog]');
-    if (opener) {
-      var dlg = document.getElementById(opener.getAttribute('data-g-dialog')); dlg.returnValue = '';
-      dlg.addEventListener('close', function () { if (dlg.returnValue === 'ok') showToast('Træningen er slettet.'); }, { once: true });
-      dlg.showModal();
-    }
-    if (e.target.closest('[data-g-toast]')) showToast('Ønsket er slettet.', 'Fortryd', function () { showToast('Ønsket er tilbage.'); });
   });
-  function showToast(text, actionLabel, onAction) {
-    var region = document.querySelector('.u-toast-region');
-    region.querySelectorAll('.u-toast:not(.u-toast--leaving) .u-toast__close').forEach(function (b) { b.click(); });
-    var t = document.createElement('div'); t.className = 'u-toast';
-    var m = document.createElement('span'); m.className = 'u-toast__message'; m.textContent = text; t.appendChild(m);
-    function close() { t.classList.add('u-toast--leaving'); t.addEventListener('animationend', function () { t.remove(); }, { once: true }); }
-    if (actionLabel) { var a = document.createElement('button'); a.type = 'button'; a.className = 'u-toast__action'; a.textContent = actionLabel; a.onclick = function () { close(); onAction(); }; t.appendChild(a); }
-    var x = document.createElement('button'); x.type = 'button'; x.className = 'u-toast__action u-toast__close'; x.setAttribute('aria-label', 'Luk'); x.textContent = '×'; x.onclick = close; t.appendChild(x);
-    region.appendChild(t);
-    if (actionLabel) return; // stays until used, closed or replaced (WCAG 2.2.1)
-    var timer, left = 5000;
-    function start() { timer = setTimeout(close, left); }
-    t.addEventListener('pointerenter', function () { clearTimeout(timer); }); t.addEventListener('pointerleave', start);
-    t.addEventListener('focusin', function () { clearTimeout(timer); }); t.addEventListener('focusout', start);
-    start();
-  }
 
   function bars(id, vals, color) {
     var el = document.getElementById(id), mx = Math.max.apply(null, vals);
@@ -467,6 +446,16 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
   bars('sp1', [12, 18, 15, 22, 20, 28, 24, 31, 36, 34, 41, 47], 'var(--data-1)');
   bars('sp2', [28, 34, 22, 30, 36, 25, 39, 33, 27, 41, 37, 41], 'var(--data-2)');
 })();
+</script>
+<script type="module">
+// Demo of the optional useful.js (D36): the guide uses the same file apps import.
+import { toast, confirmDialog } from './useful.js';
+document.addEventListener('click', async (e) => {
+  const opener = e.target.closest('[data-g-dialog]');
+  if (opener && await confirmDialog(document.getElementById(opener.dataset.gDialog))) toast('Træningen er slettet.');
+  if (e.target.closest('[data-g-confirm]') && await confirmDialog({ title: 'Slet træningen?', body: 'Træningen forsvinder fra planen. Det kan ikke fortrydes.', confirm: 'Slet træningen', danger: true })) toast('Træningen er slettet.');
+  if (e.target.closest('[data-g-toast]')) toast('Ønsket er slettet.', { action: 'Fortryd', onAction: () => toast('Ønsket er tilbage.') });
+});
 </script>
 </body>
 </html>

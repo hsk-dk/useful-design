@@ -8,11 +8,11 @@ Hvilken version en app står på, læses i appen selv (se README). Tabellen sige
 
 | App | Bruger pakken | Åbne punkter |
 |---|---|---|
-| Homelab-portalen | Ja | Brandlaget (D31) er ikke taget i brug. Family Memories toner over på 1,2 s uden tokens (D16). |
-| Running | Ja | Canvas og SVG-plakater har stadig hex. `window.confirm()` tre steder kan blive til `u-dialog` (0.13.0). Brandlaget (D31) er ikke taget i brug. |
-| SparkSpend | Ja, ved siden af Bootstrap | Bootstrap-navbar i stedet for `u-header`. Font Awesome i stedet for SVG (D14). Bootstrap-modaler. Mange rå farver i `includes/style.css`. |
-| Overlap | Ja | Lokale kopier af tekstfelt, fieldset, tabel og fejloversigt kan erstattes af D34-klasserne fra 0.13.0. |
-| Ønskeseddel | Ja | Samme lokale kopier som Overlap (D34, 0.13.0). Ingen bekræftelse ved sletning endnu; `u-dialog` findes fra 0.13.0. |
+| Homelab-portalen | Ja | Får den natblå header ved opgradering til 0.14.0 (D35); vil den beholde den blå gradient indtil videre, så `u-header--gradient`. Ordmærket (D31) er ikke taget i brug. Family Memories toner over på 1,2 s uden tokens (D16). |
+| Running | Ja | Canvas og SVG-plakater har stadig hex. Får den natblå header ved opgradering til 0.14.0 (D35); ordmærket (D31) er ikke taget i brug. Egen `useConfirm` og toast kan blive til `useful.js` (D36). |
+| SparkSpend | Ja, ved siden af Bootstrap | Bootstrap-navbar i stedet for `u-header` (D35: natblå). Font Awesome i stedet for SVG (D14). Bootstrap-modaler. Mange rå farver i `includes/style.css`. |
+| Overlap | Ja | Eget toast-script kan blive til `useful.js` (D36). `u-page--touch-text` (D37) er et tilvalg. |
+| Ønskeseddel | Ja | Eget toast-script kan blive til `useful.js` (D36). Egen `scale` på `.u-btn:active` kan fjernes, når systemets trykfeedback er med (0.14.0, D37). `u-page--touch-text` passer, fordi alle er på telefon. |
 | useful.dk | Nej | Egne farvevariabler med samme værdier som tokens. Tekst skjult i 4 s og scroll-animation (D16). |
 
 Tjeklisterne nedenfor er de oprindelige fra migreringen og er ikke krydset af.
