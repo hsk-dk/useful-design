@@ -6,6 +6,17 @@
 - Nyt tema `themes/authentik/` til Authentiks login-side (2026.8). Pakken og `dist/useful.css` er uændret.
 - Nyt tema `themes/dokuwiki/` til DokuWikis standardskabelon.
 
+## 0.14.0
+
+Ny mindre version. Ingen klasser eller tokens er fjernet, men to ting ser anderledes ud i alle apps, der opgraderer: headeren er natblå, og knapper giver efter, når man trykker.
+
+- Ny beslutning D35: `u-header` er natblå (`--color-night`) som standard, også bundtabbaren og ikonet i handlingens skive. D1's blå gradient findes som `u-header--gradient` og udfases; sæt den for at beholde det gamle udseende indtil videre. `u-header--night` virker stadig, men ændrer ikke længere noget.
+- Ny beslutning D36: valgfri `dist/useful.js` (ES-modul, ingen afhængigheder, 1,9 kB komprimeret) med `toast()` og `confirmDialog()`. Den følger opskrifterne fra 0.13.0: en toast med handling bliver, til den bruges, og dialogen er native `<dialog>`. `npm run build` fejler, hvis filen kommer over 2 kB komprimeret. Stilguiden bruger den selv.
+- Ny beslutning D37: trykfeedback på `u-btn` (`scale: var(--press-scale)`, 0,97, 150 ms, slået fra under reduceret bevægelse) og `u-page--touch-text`, der gør brødtekst 16 px på touchskærme. Teksten er et tilvalg indtil 1.0.
+- Nyt token `--press-scale`.
+- Kontrastkontrollen navngiver parringerne efter D35 (natblå er standard, gradienten er varianten). Ingen nye farver.
+- Fra panelreviewet af useful-design (2026-12-18). Henrik sagde ja til alle fire åbne spørgsmål.
+
 ## 0.13.0
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, men toast-opskriften i README opfører sig anderledes.

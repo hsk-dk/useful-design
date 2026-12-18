@@ -2,7 +2,7 @@
 
 Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-komponenter** og **stilguiden**. Formålet er, at Useful-apps ser ud og opfører sig som samme familie, uden at de skal bruge den samme teknologi.
 
-> Status: **0.13.0.** Beslutningerne står i `docs/decisions.md`. Seks apps bruger pakken, hver fastlåst på sin egen version:
+> Status: **0.14.0.** Beslutningerne står i `docs/decisions.md`. Seks apps bruger pakken, hver fastlåst på sin egen version:
 >
 > | App | Stak | Sådan er versionen låst |
 > |---|---|---|
@@ -20,9 +20,10 @@ Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-kompo
 | Mappe / fil | Indhold |
 |---|---|
 | `dist/useful.css` | **Den fil, apps tager i brug.** Tokens, basisstil og komponenter i én fil med versionsbanner. Genereres, redigér den ikke. |
-| `src/` | Kilden: `tokens.css`, `base.css`, `components.css`. |
+| `dist/useful.js` | Valgfri: `toast()` og `confirmDialog()` (D36). ES-modul uden afhængigheder, samme versionsbanner. Genereres fra `src/useful.js`. |
+| `src/` | Kilden: `tokens.css`, `base.css`, `components.css` og `useful.js`. |
 | `docs/index.html` | Stilguiden med levende eksempler og kopierbar HTML. |
-| `docs/decisions.md` | Designbeslutningerne (D1 til D34) med begrundelse og konsekvens for hver app. |
+| `docs/decisions.md` | Designbeslutningerne (D1 til D37) med begrundelse og konsekvens for hver app. |
 | `docs/charts.md` | Diagrammer: seriefarver og markører, domænefarver mod årsserier, tekstalternativ med kode, spring-til-indhold. |
 | `docs/migration.md` | Status og åbne punkter pr. app. |
 | `docs/k5-forslag.md` | Forslag til ny konvention K5 i dashboardets `platform-conventions.md`. |
@@ -45,12 +46,41 @@ Eksempel:
 ```html
 <link rel="stylesheet" href="/css/useful.css">
 <body class="u-page" style="--u-background-image: url('/img/background.jpg')">
-  <header class="u-header"> … </header>
+  <header class="u-header">
+    <div class="u-header__inner">
+      <a class="u-wordmark" href="/">
+        <span class="u-wordmark__mark"></span><span class="u-wordmark__name">Useful</span><span class="u-wordmark__app">Running</span>
+      </a>
+      …
+    </div>
+  </header>
   <main class="u-container">
     <div class="u-card"><h2 class="u-card__title">Titel</h2></div>
   </main>
 </body>
 ```
+
+**Headeren (D35)** er natblå med ordmærket (`u-wordmark`) som standard i alle apps. Den blå gradient fra D1 findes som `u-header--gradient`, indtil appen er klar til at skifte; den udfases og fjernes ved 1.0. Login og offentlige sider bruger `u-header--light` med `u-wordmark--ink`.
+
+## Valgfrit: useful.js (D36)
+
+`dist/useful.js` er et lille ES-modul med `toast()` og `confirmDialog()`, der følger opskrifterne nedenfor. Det er valgfrit: CSS'en virker uden, og en app må skrive sin egen. Det kører intet ved import, så det kan importeres under server-rendering.
+
+```js
+import { toast, confirmDialog } from 'useful-design/dist/useful.js'; // eller en låst kopi: '/js/useful.js'
+
+toast('Ønsket er slettet.', { action: 'Fortryd', onAction: () => gendan(id) });
+toast('Gemt.');                                    // går efter 5 s
+
+if (await confirmDialog({ title: 'Slet træningen?', body: 'Det kan ikke fortrydes.', confirm: 'Slet træningen', danger: true })) {
+  await slet(id);
+}
+```
+
+- `toast(tekst, { action, onAction, duration = 5000, closeLabel = 'Luk' })` bruger `.u-toast-region` og laver en, hvis den mangler (sæt den hellere i `body` fra start). En ny toast afløser den forrige. Returnerer `{ close }`.
+- `confirmDialog({ title, body, confirm, cancel = 'Annuller', danger })` bygger en `u-dialog`, viser den med `showModal()` og fjerner den igen. Den kan også få en `<dialog class="u-dialog">` fra siden, hvis handlingsknap har `value="ok"`. Svaret er `true`, når brugeren valgte handlingen.
+- Engelske etiketter (D30): giv `closeLabel` og `cancel`.
+- **Lås den som CSS'en.** Apps med npm-tag får den med i samme integritet. Apps med en kopi lægger `useful.js` ved siden af `useful.css` og låser dens SHA-256 det samme sted som CSS'ens.
 
 ## Valgfrit: spotlight på kort (D27)
 
@@ -179,6 +209,8 @@ Fokus går tilbage til knappen, der åbnede dialogen, når den lukker (det gør 
 
 ## App på telefon
 
+- **Trykfeedback (D37).** `u-btn` giver lidt efter (`--press-scale`, 0,97), mens man trykker, og står stille under reduceret bevægelse. Læg ikke en egen `scale` på knapperne.
+- **16 px brødtekst (D37).** Sæt `u-page--touch-text` ved siden af `u-page`, så arvet tekst er 16 px på touchskærme. Komponenter med egen størrelse (knapper, metatekst, tabeller) er uændrede. Et tilvalg indtil 1.0, så tætte værktøjer som SparkSpend beholder 14 px.
 - **Felter er 16 px.** Det er med vilje: iOS Safari zoomer siden ind, når et felt under 16 px får fokus. Sæt ikke en mindre skrift på `u-field__control`.
 - **Bundtabbar.** `u-header__nav--tabbar` lægger menuen nederst under 640 px (`--breakpoint-main`). Headeren løftes over indholdet, men giv ikke headeren eller indholdet en højere `z-index` eller en `view-transition-name` uden at tjekke, at menuen stadig kan trykkes på nederst på en lang side.
 - **Installeret som app (hjemmeskærm).** Først da er `viewport-fit=cover` nødvendig i `<meta name="viewport">`, ellers rapporterer iOS ingen safe area, og tabbaren ligger under hjemmelinjen. Med `viewport-fit=cover` skal headeren selv holde afstand til statuslinjen og kameraudskæringen:
@@ -193,7 +225,7 @@ Fokus går tilbage til knappen, der åbnede dialogen, når den lukker (det gør 
 ## Hvad der deles, og hvad der ikke gør
 
 - **Deles:** tokens og CSS-klasser (`u-`-præfiks), HTML-opskrifter og tilgængelighedsregler.
-- **Deles ikke:** JavaScript-komponenter i et bestemt framework. Hver app vælger sin stak frit (i dag SvelteKit, React, PHP med Bootstrap og ren HTML). Et komponentbibliotek i ét framework passer kun til én app.
+- **Deles ikke:** JavaScript-komponenter i et bestemt framework. Hver app vælger sin stak frit (i dag SvelteKit, React, PHP med Bootstrap og ren HTML). Et komponentbibliotek i ét framework passer kun til én app. Den valgfri `useful.js` (D36) er framework-neutral og rører kun DOM'en.
 - **Uafhængighed:** hver app fastlåser en version og opgraderer, når den selv vil. En fejl i en ny version rammer ingen andre. Se `docs/k5-forslag.md`.
 
 ## Versionering
@@ -203,7 +235,7 @@ Semantisk versionering: **patch** for rettelser, **minor** for nye tokens eller 
 ## Ændringer
 
 1. Redigér i `src/`.
-2. `npm run build` samler `dist/useful.css` og `docs/useful.css` og bygger `themes/actual-budget/actual.css`.
+2. `npm run build` samler `dist/useful.css` og `docs/useful.css`, kopierer `src/useful.js` til `dist/` og `docs/` (og fejler over 2 kB komprimeret) og bygger `themes/actual-budget/actual.css`.
 3. `npm run check` bygger i kontroltilstand og kører kontrastkontrollen. CI gør det samme og fejler, hvis `dist` er forældet eller en parring ikke består.
 4. Opdatér `CHANGELOG.md`. Brydende ændring øger hovedversionen.
 
