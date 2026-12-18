@@ -9,10 +9,10 @@ Hvilken version en app står på, læses i appen selv (se README). Tabellen sige
 | App | Bruger pakken | Åbne punkter |
 |---|---|---|
 | Homelab-portalen | Ja | Brandlaget (D31) er ikke taget i brug. Family Memories toner over på 1,2 s uden tokens (D16). |
-| Running | Ja | Canvas og SVG-plakater har stadig hex. `window.confirm()` tre steder, indtil systemet har en dialog. Brandlaget (D31) er ikke taget i brug. |
+| Running | Ja | Canvas og SVG-plakater har stadig hex. `window.confirm()` tre steder kan blive til `u-dialog` (0.13.0). Brandlaget (D31) er ikke taget i brug. |
 | SparkSpend | Ja, ved siden af Bootstrap | Bootstrap-navbar i stedet for `u-header`. Font Awesome i stedet for SVG (D14). Bootstrap-modaler. Mange rå farver i `includes/style.css`. |
-| Overlap | Ja | Lokale kopier af tekstfelt, fieldset, tabel og fejloversigt, indtil systemet har dem. |
-| Ønskeseddel | Ja | Samme lokale kopier som Overlap. Ingen bekræftelse ved sletning, indtil systemet har en dialog. |
+| Overlap | Ja | Lokale kopier af tekstfelt, fieldset, tabel og fejloversigt kan erstattes af D34-klasserne fra 0.13.0. |
+| Ønskeseddel | Ja | Samme lokale kopier som Overlap (D34, 0.13.0). Ingen bekræftelse ved sletning endnu; `u-dialog` findes fra 0.13.0. |
 | useful.dk | Nej | Egne farvevariabler med samme værdier som tokens. Tekst skjult i 4 s og scroll-animation (D16). |
 
 Tjeklisterne nedenfor er de oprindelige fra migreringen og er ikke krydset af.

@@ -327,7 +327,58 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
 <div class="u-field">
   <label class="u-field__label" for="note">Note</label>
   <textarea class="u-field__control" id="note" rows="3"></textarea>
+</div>
+
+<div class="u-field">
+  <label class="u-field__label" for="type">Type</label>
+  <select class="u-field__control" id="type"><option>Løb</option><option>Gang</option><option>Cykel</option></select>
 </div>` },
+    { t: 'Fieldset og fejloversigt', n: 'D34: felter under ét navn i u-fieldset. Fejler formularen, står fejloversigten først, får fokus og linker til hvert felt.', demo: 'stack', h:
+`<div class="u-notice u-notice--error u-error-summary" role="alert" tabindex="-1">
+  <b class="u-notice__level">Fejl</b>
+  <div>
+    <span>Ret 1 ting, før du kan gemme:</span>
+    <ul class="u-error-summary__list"><li><a href="#g-fra">Fra: skriv et klokkeslæt</a></li></ul>
+  </div>
+</div>
+
+<fieldset class="u-fieldset">
+  <legend class="u-fieldset__legend">Tidsrum</legend>
+  <div class="u-field u-field--invalid">
+    <label class="u-field__label" for="g-fra">Fra</label>
+    <input class="u-field__control" id="g-fra" type="text" aria-invalid="true" aria-describedby="g-fra-fejl">
+    <span class="u-field__error" id="g-fra-fejl">Skriv et klokkeslæt, fx 18.30.</span>
+  </div>
+  <div class="u-field">
+    <label class="u-field__label" for="g-til">Til</label>
+    <input class="u-field__control" id="g-til" type="text" value="20.00">
+  </div>
+</fieldset>` },
+    { t: 'Tabel', n: 'D34: data i rækker. Tal i u-num (højrestillet). En bred tabel ruller i u-table-scroll, aldrig siden; hinten vises kun på telefon.', demo: 'stack', wide: true, h:
+`<div class="u-table-scroll" tabindex="0" role="region" aria-label="Træninger">
+  <table class="u-table">
+    <thead><tr><th scope="col">Dato</th><th scope="col">Type</th><th scope="col" class="u-num">Distance</th><th scope="col" class="u-num">Tempo</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>14. dec.</td><td>Løb</td><td class="u-num">10,2 km</td><td class="u-num">5:31 /km</td><td><span class="u-chip u-chip--good">Gennemført</span></td></tr>
+      <tr><td>12. dec.</td><td>Løb</td><td class="u-num">6,0 km</td><td class="u-num">5:48 /km</td><td><span class="u-chip u-chip--warn">Forkortet</span></td></tr>
+      <tr><td>10. dec.</td><td>Gang</td><td class="u-num">4,5 km</td><td class="u-num">10:02 /km</td><td><span class="u-chip">Planlagt</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="u-table-scroll__hint">Rul sidelæns for at se hele tabellen.</p>` },
+    { t: 'Bekræftelse', n: 'D34: kun når handlingen ikke kan fortrydes (ellers toast med Fortryd). Native dialog med showModal(): fokus fanges, Escape lukker. Knapperne siger, hvad der sker. Opskrift i README.', h:
+`<button class="u-btn u-btn--danger" type="button" data-g-dialog="g-slet">Slet træning</button>
+
+<dialog class="u-dialog" id="g-slet" aria-labelledby="g-slet-titel" aria-describedby="g-slet-tekst">
+  <form method="dialog">
+    <h2 class="u-dialog__title" id="g-slet-titel">Slet træningen?</h2>
+    <p class="u-dialog__body" id="g-slet-tekst">Træningen og dens noter forsvinder. Det kan ikke fortrydes.</p>
+    <div class="u-dialog__actions">
+      <button class="u-btn u-btn--secondary" value="cancel" autofocus>Annuller</button>
+      <button class="u-btn u-btn--danger" value="ok">Slet træningen</button>
+    </div>
+  </form>
+</dialog>` },
     { t: 'Tilstande', n: 'Indlæser, tom, fejl og forældet er altid designet. Tom tilstand siger, hvad der sker næste gang.', demo: 'stack', h:
 `<p class="u-loading" role="status"><span class="u-loading__spinner" aria-hidden="true"></span>Indlæser madplan …</p>
 
@@ -381,17 +432,25 @@ th { font-size: var(--text-xs); letter-spacing: 0.07em; text-transform: uppercas
       link.setAttribute('aria-current', 'page');
       if (link.classList.contains('u-tab')) e.preventDefault();
     }
+    var opener = e.target.closest('[data-g-dialog]');
+    if (opener) {
+      var dlg = document.getElementById(opener.getAttribute('data-g-dialog')); dlg.returnValue = '';
+      dlg.addEventListener('close', function () { if (dlg.returnValue === 'ok') showToast('Træningen er slettet.'); }, { once: true });
+      dlg.showModal();
+    }
     if (e.target.closest('[data-g-toast]')) showToast('Ønsket er slettet.', 'Fortryd', function () { showToast('Ønsket er tilbage.'); });
   });
   function showToast(text, actionLabel, onAction) {
     var region = document.querySelector('.u-toast-region');
+    region.querySelectorAll('.u-toast:not(.u-toast--leaving) .u-toast__close').forEach(function (b) { b.click(); });
     var t = document.createElement('div'); t.className = 'u-toast';
     var m = document.createElement('span'); m.className = 'u-toast__message'; m.textContent = text; t.appendChild(m);
     function close() { t.classList.add('u-toast--leaving'); t.addEventListener('animationend', function () { t.remove(); }, { once: true }); }
     if (actionLabel) { var a = document.createElement('button'); a.type = 'button'; a.className = 'u-toast__action'; a.textContent = actionLabel; a.onclick = function () { close(); onAction(); }; t.appendChild(a); }
     var x = document.createElement('button'); x.type = 'button'; x.className = 'u-toast__action u-toast__close'; x.setAttribute('aria-label', 'Luk'); x.textContent = '×'; x.onclick = close; t.appendChild(x);
     region.appendChild(t);
-    var timer, left = actionLabel ? 8000 : 5000;
+    if (actionLabel) return; // stays until used, closed or replaced (WCAG 2.2.1)
+    var timer, left = 5000;
     function start() { timer = setTimeout(close, left); }
     t.addEventListener('pointerenter', function () { clearTimeout(timer); }); t.addEventListener('pointerleave', start);
     t.addEventListener('focusin', function () { clearTimeout(timer); }); t.addEventListener('focusout', start);
