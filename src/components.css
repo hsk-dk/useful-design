@@ -178,6 +178,31 @@
 .u-field__hint { font-size: var(--text-sm); color: var(--color-text-muted); }
 .u-field__error { font-size: var(--text-sm); color: var(--text-bad); font-weight: var(--weight-medium); }
 .u-field--invalid .u-field__control { border-color: var(--color-error); }
+textarea.u-field__control { min-height: var(--textarea-min-height); line-height: var(--line-height-base); resize: vertical; }
+/* Select: the browser's own arrow differs per platform, so draw one from tokens. Forced colours drop gradients: native arrow then. */
+select.u-field__control {
+	appearance: none;
+	padding-right: calc(var(--space-4) + var(--space-5));
+	background-image:
+		linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%),
+		linear-gradient(135deg, var(--color-text-muted) 50%, transparent 50%);
+	--u-caret: calc(var(--space-1) * 1.5);
+	background-position: right calc(var(--space-4) + var(--u-caret)) center, right var(--space-4) center;
+	background-size: var(--u-caret) var(--u-caret);
+	background-repeat: no-repeat;
+	cursor: pointer;
+}
+@media (forced-colors: active) { select.u-field__control { appearance: auto; padding-right: var(--space-4); } }
+
+/* Fieldset: a group of fields under one name. The legend reads like a field label, without the browser's frame. */
+.u-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.u-fieldset__legend { padding: 0; margin-bottom: var(--space-3); font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+
+/* Error summary (D34): first in a form that failed. A u-notice u-notice--error with tabindex="-1" that gets focus after submit,
+   listing each error as a link to its field. Without script the server puts it there and autofocus moves focus to it. */
+.u-error-summary:focus-visible { outline: 2px solid var(--color-focus-outline); outline-offset: 2px; }
+.u-error-summary__list { margin: var(--space-1) 0 0; padding-left: var(--space-4); }
+.u-error-summary__list a { color: var(--color-action-strong); font-weight: var(--weight-medium); }
 
 /* ---- Checkboxes and radios: the whole label is the target (44 px, 36 px with u-pointer-aware and a mouse).
    <label class="u-check"><input type="checkbox" name="roller" value="familie"> Familie <span class="u-check__hint">(…)</span></label>
@@ -210,6 +235,49 @@
 .u-disclosure[open] > summary { margin-bottom: var(--space-2); }
 .u-pointer-aware .u-disclosure > summary { min-height: var(--target-size-fine); }
 @media (pointer: coarse) { .u-pointer-aware .u-disclosure > summary { min-height: var(--target-size); } }
+
+/* ---- Table (D34): rows of data on a card. Numbers right-aligned with u-num on the cell. ---- */
+.u-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); background: var(--color-surface); }
+.u-table caption { padding-bottom: var(--space-2); text-align: start; font-weight: var(--weight-semibold); color: var(--color-text); }
+.u-table th, .u-table td { padding: var(--space-2) var(--space-3); text-align: start; vertical-align: middle; border-bottom: 1px solid var(--color-border-control); }
+.u-table thead th { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-muted); background: var(--color-surface-muted); }
+.u-table tbody th { font-weight: var(--weight-semibold); }
+.u-table tbody tr:last-child > * { border-bottom: 0; }
+.u-table :is(th, td).u-num { text-align: end; }
+/* Wide table on a phone: scroll sideways inside the box, never the page. Give the box tabindex="0", role="region" and an
+   aria-label so a keyboard can scroll it; the hint says that it scrolls, only on small screens. */
+.u-table-scroll { position: relative; min-width: 0; max-width: 100%; overflow-x: auto; } /* min-width: 0 so a flex parent (u-stack) cannot stretch it */
+/* Inside the box the table keeps its natural width and scrolls, instead of squeezing "14. dec." onto two lines. */
+.u-table-scroll > .u-table { width: max-content; min-width: 100%; }
+.u-table-scroll > .u-table :is(th, td) { white-space: nowrap; }
+.u-table-scroll:focus-visible { outline: 2px solid var(--color-focus-outline); outline-offset: 2px; }
+.u-table-scroll__hint { display: none; margin: var(--space-2) 0 0; font-size: var(--text-xs); color: var(--color-text-muted); text-align: end; }
+@media (max-width: 40rem) { .u-table-scroll__hint { display: block; } }
+
+/* ---- Dialog (D34): native <dialog> opened with showModal(), so focus is trapped, Escape closes it and the page behind is
+   inert. For a question that needs an answer before the action happens, such as "Slet træningen?". Prefer undo (u-toast)
+   when the action can be undone. ---- */
+.u-dialog {
+	width: min(100% - 2 * var(--space-4), 28rem); max-height: calc(100% - 2 * var(--space-4));
+	margin: auto; padding: var(--space-5);
+	color: var(--color-text); background: var(--color-surface);
+	border: 1px solid var(--color-border); border-radius: var(--radius-large); box-shadow: var(--shadow-medium);
+	overflow-wrap: anywhere;
+}
+.u-dialog::backdrop { background: var(--color-backdrop); }
+.u-dialog[open] { animation: u-dialog-in var(--duration-base) var(--ease-standard); }
+.u-dialog[open]::backdrop { animation: u-fade-in var(--duration-base) var(--ease-standard); }
+.u-dialog__title { margin: 0 0 var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-heading); }
+.u-dialog__body { margin: 0; }
+.u-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-5); }
+@keyframes u-dialog-in { from { opacity: 0; translate: 0 var(--space-2); } }
+@keyframes u-fade-in { from { opacity: 0; } }
+@media (max-width: 40rem) {
+	/* Phone: full-width answer buttons, the action on top and Annuller last, as in the system sheets. */
+	.u-dialog__actions { flex-direction: column-reverse; }
+	.u-dialog__actions .u-btn { width: 100%; }
+}
+@media (forced-colors: active) { .u-dialog { border-color: CanvasText; } }
 
 /* ---- States -------------------------------------------------------------- */
 .u-skeleton {
@@ -298,9 +366,10 @@
 /* ---- Toast (D16): a short confirmation of something the user just did, optionally with one action such as "Fortryd".
  * Put one u-toast-region (role="status") directly in body from the start (an ancestor with backdrop-filter, filter or transform,
  * such as u-panel, would trap position: fixed); add and remove u-toast inside it from script.
+ * Without an action it goes after 5 s; with one (Fortryd) it stays until used, closed or replaced (WCAG 2.2.1).
  * Errors and anything that must be read belong in u-notice, not in a toast. ---- */
 .u-toast-region {
-	position: fixed; z-index: 30; left: var(--space-4); right: var(--space-4);
+	position: fixed; z-index: var(--z-toast); left: var(--space-4); right: var(--space-4);
 	bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
 	display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
 	pointer-events: none;
@@ -350,7 +419,7 @@
    Opt-in, so an existing header keeps its layout until the app chooses the bar. */
 @media (max-width: 40rem) {
 	.u-header__nav--tabbar {
-		position: fixed; inset: auto 0 0 0; z-index: 20; flex-wrap: nowrap; gap: 0;
+		position: fixed; inset: auto 0 0 0; z-index: var(--z-header); flex-wrap: nowrap; gap: 0;
 		background: var(--header-gradient); border-top: 1px solid rgba(255, 255, 255, 0.4);
 	}
 	.u-header__nav--tabbar .u-header__link {
@@ -362,7 +431,7 @@
 	.u-page:has(.u-header__nav--tabbar) { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }
 	/* The bar lives in the header. Lift the header, so page content never covers the bar, even when the header or the
 	   content forms its own stacking context (view-transition-name, transform, filter). */
-	.u-header:has(.u-header__nav--tabbar) { position: relative; z-index: 20; }
+	.u-header:has(.u-header__nav--tabbar) { position: relative; z-index: var(--z-header); }
 	.u-header__nav--tabbar { padding-bottom: env(safe-area-inset-bottom, 0px); }
 	.u-header--night .u-header__nav--tabbar { background: var(--color-night); }
 	/* With icons: icon over a short label. Every icon gets the same 32 px box, so the labels line up. */

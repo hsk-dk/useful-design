@@ -88,6 +88,10 @@ const checks = [
 	['action-strong', 'paper', TEXT, 'Links on the paper page (D31)'],
 	['on-night', '#1e3a64', TEXT, 'Feature card text at the dark end (D31)'],
 	['on-night', '#446ea8', TEXT, 'Feature card text at the light end (D31)'],
+	['text', 'surface', TEXT, 'Dialog title and body on white (u-dialog, D34)'],
+	['text-muted', 'surface-muted', TEXT, 'Table header text on its muted row (u-table, D34)'],
+	['text-muted', 'surface', UI, 'Select arrow on a field (graphic, u-field__control, D34)'],
+	['action-strong', 'surface', TEXT, 'Error summary links on the white notice (u-error-summary, D34)'],
 	['border-control', 'surface', 1.2, 'Control border (decorative; the field has a label and a focus state)'],
 ];
 

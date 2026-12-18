@@ -2,7 +2,7 @@
 
 Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-komponenter** og **stilguiden**. Formålet er, at Useful-apps ser ud og opfører sig som samme familie, uden at de skal bruge den samme teknologi.
 
-> Status: **0.12.1.** Beslutningerne står i `docs/decisions.md`. Seks apps bruger pakken, hver fastlåst på sin egen version:
+> Status: **0.13.0.** Beslutningerne står i `docs/decisions.md`. Seks apps bruger pakken, hver fastlåst på sin egen version:
 >
 > | App | Stak | Sådan er versionen låst |
 > |---|---|---|
@@ -22,7 +22,7 @@ Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-kompo
 | `dist/useful.css` | **Den fil, apps tager i brug.** Tokens, basisstil og komponenter i én fil med versionsbanner. Genereres, redigér den ikke. |
 | `src/` | Kilden: `tokens.css`, `base.css`, `components.css`. |
 | `docs/index.html` | Stilguiden med levende eksempler og kopierbar HTML. |
-| `docs/decisions.md` | Designbeslutningerne (D1 til D33) med begrundelse og konsekvens for hver app. |
+| `docs/decisions.md` | Designbeslutningerne (D1 til D34) med begrundelse og konsekvens for hver app. |
 | `docs/charts.md` | Diagrammer: seriefarver og markører, domænefarver mod årsserier, tekstalternativ med kode, spring-til-indhold. |
 | `docs/migration.md` | Status og åbne punkter pr. app. |
 | `docs/k5-forslag.md` | Forslag til ny konvention K5 i dashboardets `platform-conventions.md`. |
@@ -91,12 +91,15 @@ document.querySelectorAll('.u-card--spotlight').forEach(c => c.addEventListener(
 </fieldset>
 ```
 
-**Toast.** Én region direkte i `body` fra start (en forælder med `backdrop-filter`, som `u-panel`, fanger `position: fixed`). Toasten bekræfter noget, brugeren lige gjorde, med højst én handling. Den bliver, mens markøren eller fokus er på den. Fejl og ting, der skal læses, hører til i `u-notice`.
+**Toast.** Én region direkte i `body` fra start (en forælder med `backdrop-filter`, som `u-panel`, fanger `position: fixed`). Toasten bekræfter noget, brugeren lige gjorde, med højst én handling. Uden handling går den efter 5 sekunder (ikke mens markøren eller fokus er på den). Med en handling (fx Fortryd) bliver den, til brugeren trykker på den, lukker den, eller en ny toast kommer: en tidsgrænse på en handling skal kunne forlænges (WCAG 2.2.1), og på en telefon er der ingen markør, der kan holde den. Fejl og ting, der skal læses, hører til i `u-notice`.
 
 ```html
 <div class="u-toast-region" role="status" aria-live="polite"></div>
 <script>
 function toast(text, action) {            // action: { label: 'Fortryd', run() { … } }
+  const region = document.querySelector('.u-toast-region');
+  // A new toast replaces an earlier one that still offers an action: the user has moved on.
+  region.querySelectorAll('.u-toast:not(.u-toast--leaving)').forEach((old) => old.querySelector('.u-toast__close')?.click());
   const t = document.createElement('div'); t.className = 'u-toast';
   t.innerHTML = '<span class="u-toast__message"></span>';
   t.firstChild.textContent = text;
@@ -107,13 +110,71 @@ function toast(text, action) {            // action: { label: 'Fortryd', run() {
   }
   const x = document.createElement('button'); x.type = 'button'; x.className = 'u-toast__action u-toast__close';
   x.setAttribute('aria-label', 'Luk'); x.textContent = '×'; x.onclick = close; t.append(x);
-  document.querySelector('.u-toast-region').append(t);
-  let timer; const start = () => { timer = setTimeout(close, action ? 8000 : 5000); }; const stop = () => clearTimeout(timer);
+  region.append(t);
+  if (action) return;                      // stays until the user acts, closes it, or a new toast comes
+  let timer; const start = () => { timer = setTimeout(close, 5000); }; const stop = () => clearTimeout(timer);
   t.addEventListener('pointerenter', stop); t.addEventListener('pointerleave', start);
   t.addEventListener('focusin', stop); t.addEventListener('focusout', start);
   start();
 }
 </script>
+```
+
+## Dialog, tabel og formularer (0.13.0, D34)
+
+**Bekræftelse (`u-dialog`).** Kun når en handling ikke kan fortrydes; kan den, så gør den og vis en toast med Fortryd. Brug native `<dialog>` og `showModal()`: så fanger dialogen fokus, Escape lukker, og siden bagved kan ikke bruges. Knapperne siger, hvad der sker ("Slet træningen", ikke "OK"). Annuller står først i koden: på store skærme står den til venstre for handlingen, og på telefon bliver knapperne fuld bredde med handlingen øverst og Annuller nederst.
+
+```html
+<dialog class="u-dialog" id="slet" aria-labelledby="slet-titel" aria-describedby="slet-tekst">
+  <form method="dialog">
+    <h2 class="u-dialog__title" id="slet-titel">Slet træningen?</h2>
+    <p class="u-dialog__body" id="slet-tekst">Træningen og dens noter forsvinder. Det kan ikke fortrydes.</p>
+    <div class="u-dialog__actions">
+      <button class="u-btn u-btn--secondary" value="cancel" autofocus>Annuller</button>
+      <button class="u-btn u-btn--danger" value="ok">Slet træningen</button>
+    </div>
+  </form>
+</dialog>
+<script>
+// Resolves true when the user chose the action. Escape and Annuller give false.
+function confirmDialog(dialog) {
+  return new Promise((resolve) => {
+    dialog.returnValue = '';
+    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'ok'), { once: true });
+    dialog.showModal();
+  });
+}
+// if (await confirmDialog(document.getElementById('slet'))) { … }
+</script>
+```
+
+Fokus går tilbage til knappen, der åbnede dialogen, når den lukker (det gør browseren selv). Uden JavaScript virker en almindelig formular med en bekræftelsesside stadig; dialogen er en forbedring.
+
+**Tabel (`u-table`).** `th` i `thead` med `scope="col"`, tal med `u-num` på cellen (højrestillet, lige brede cifre). En bred tabel står i `u-table-scroll`, så den ruller vandret i sin egen boks og aldrig gør siden bredere:
+
+```html
+<div class="u-table-scroll" tabindex="0" role="region" aria-label="Træninger">
+  <table class="u-table">
+    <thead><tr><th scope="col">Dato</th><th scope="col" class="u-num">Distance</th></tr></thead>
+    <tbody><tr><td>12. dec.</td><td class="u-num">10,2 km</td></tr></tbody>
+  </table>
+</div>
+<p class="u-table-scroll__hint">Rul sidelæns for at se hele tabellen.</p>
+```
+
+**Formularer.** `textarea` og `select` bruger `u-field__control` som andre felter (tekstområdet har mindst `--textarea-min-height`, valglisten en pil fra tokens). Flere felter under ét navn står i `fieldset class="u-fieldset"` med `legend class="u-fieldset__legend"`. Når en formular fejler, står en fejloversigt først, får fokus og linker til hvert felt:
+
+```html
+<div class="u-notice u-notice--error u-error-summary" role="alert" tabindex="-1">
+  <b class="u-notice__level">Fejl</b>
+  <div>
+    <span>Ret 2 ting, før du kan gemme:</span>
+    <ul class="u-error-summary__list">
+      <li><a href="#titel">Titel: skriv en titel</a></li>
+      <li><a href="#dato">Dato: skriv datoen som 2026-11-12</a></li>
+    </ul>
+  </div>
+</div>
 ```
 
 ## App på telefon

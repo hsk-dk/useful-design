@@ -6,6 +6,20 @@
 - Nyt tema `themes/authentik/` til Authentiks login-side (2026.8). Pakken og `dist/useful.css` er uændret.
 - Nyt tema `themes/dokuwiki/` til DokuWikis standardskabelon.
 
+## 0.13.0
+
+Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, men toast-opskriften i README opfører sig anderledes.
+
+- Ny beslutning D34: bekræftelse, tabel og formulardele er fælles komponenter.
+- Ny `u-dialog` (`__title`, `__body`, `__actions`) på native `<dialog>` med `showModal()`: fokusfælde, Escape og en baggrund i `--color-backdrop`. Kommer ind på 250 ms (D16). På telefon er knapperne fuld bredde. Opskrift med `confirmDialog()` i README.
+- Ny `u-table` med højrestillede tal (`u-num` på cellen) og `u-table-scroll` (`__hint`), der ruller en bred tabel i sin egen boks. Hinten vises kun under 640 px.
+- `textarea.u-field__control` har mindst `--textarea-min-height` (5,5rem) og kan kun gøres højere; `select.u-field__control` har en pil tegnet med tokens (browserens egen i tvungne farver).
+- Ny `u-fieldset` (`__legend`) og `u-error-summary` (`__list`) til en fejloversigt øverst i en formular.
+- Nye tokens `--z-header`, `--z-toast`, `--z-skip-link` (bruges nu af tabbar, toast og spring-til-indhold i stedet for 20, 30 og 100), `--color-backdrop` og `--textarea-min-height`.
+- Toast-opskriften i README og stilguiden: en toast med handling (Fortryd) forsvinder ikke længere efter 8 sekunder, men bliver, til den bruges, lukkes eller afløses af en ny (WCAG 2.2.1). Uden handling går den stadig efter 5 sekunder. Apps, der har kopieret opskriften, ændrer sig ikke, før de selv retter deres kopi.
+- Kontrastkontrollen har fire nye parringer (dialog, tabelhoved, pilen i valglisten, links i fejloversigten).
+- Fra panelreviewet af useful-design (2026-12-18), hvor Overlap og Ønskeseddel havde ens lokale kopier af tekstfelt, fieldset, tabel og fejloversigt.
+
 ## 0.12.1
 
 Rettelse. Ingen nye klasser og ingen brydende ændringer, men felter og deres tekst ser lidt anderledes ud i alle apps.
