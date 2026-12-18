@@ -1,8 +1,19 @@
 # useful-design
 
-Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-komponenter** og **stilguiden**. Formålet er, at Running, Homelab-portalen, SparkSpend og clean.useful.dk ser ud og opfører sig som samme familie, uden at de skal bruge den samme teknologi.
+Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-komponenter** og **stilguiden**. Formålet er, at Useful-apps ser ud og opfører sig som samme familie, uden at de skal bruge den samme teknologi.
 
-> Status: **udkast 0.10.0.** Beslutningerne er truffet ud fra en gennemgang af de fire apps (se `docs/decisions.md`). Running, homelab-portalen og SparkSpend bruger pakken (Running og portalen som npm-afhængighed fra et tag, låst med hash; SparkSpend som kopi af `dist/useful.css`). Overlap bruger det også (kopi, låst med checksum). clean.useful.dk mangler.
+> Status: **0.12.1.** Beslutningerne står i `docs/decisions.md`. Seks apps bruger pakken, hver fastlåst på sin egen version:
+>
+> | App | Stak | Sådan er versionen låst |
+> |---|---|---|
+> | Homelab-portalen (`dashboard`) | SvelteKit | npm-afhængighed fra et tag, integritet i `package-lock.json` |
+> | Running (`running-app`) | React | npm-afhængighed fra et tag i `frontend/`, integritet i `package-lock.json` |
+> | SparkSpend | PHP og Bootstrap | Kopi i `includes/useful.css`, version og SHA-256 i `dev/test_useful_css.js` |
+> | Overlap | SvelteKit | Kopi i `static/useful.css`, version og SHA-256 i `package.json` |
+> | Ønskeseddel (`seddel`) | SvelteKit | Kopi i `static/useful.css`, version og SHA-256 i `package.json` |
+> | useful.dk (`useful-landing`) | Ren HTML | Bruger ikke pakken endnu |
+>
+> Hvilken version en app står på, læses i appen selv, ikke her. Åbne punkter pr. app står i `docs/migration.md`.
 
 ## Hvad der er her
 
@@ -11,9 +22,9 @@ Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-kompo
 | `dist/useful.css` | **Den fil, apps tager i brug.** Tokens, basisstil og komponenter i én fil med versionsbanner. Genereres, redigér den ikke. |
 | `src/` | Kilden: `tokens.css`, `base.css`, `components.css`. |
 | `docs/index.html` | Stilguiden med levende eksempler og kopierbar HTML. |
-| `docs/decisions.md` | De 27 designbeslutninger med begrundelse og konsekvens for hver app. |
+| `docs/decisions.md` | Designbeslutningerne (D1 til D33) med begrundelse og konsekvens for hver app. |
 | `docs/charts.md` | Diagrammer: seriefarver og markører, domænefarver mod årsserier, tekstalternativ med kode, spring-til-indhold. |
-| `docs/migration.md` | Tjekliste pr. app. |
+| `docs/migration.md` | Status og åbne punkter pr. app. |
 | `docs/k5-forslag.md` | Forslag til ny konvention K5 i dashboardets `platform-conventions.md`. |
 | `scripts/` | `build.mjs` (samler filen), `check-contrast.mjs` (WCAG 2.2 AA), `check-version.mjs` (er en app bagud?), `build-actual-theme.mjs` (bygger og kontrollerer Actual-temaet). |
 | `themes/actual-budget/` | Tema til Actual Budget i Useful-udtrykket: `actual.css` (genereret fra tokens, indsættes i Actual) og en vejledning. |
@@ -27,7 +38,7 @@ Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-kompo
 2. Sæt `class="u-page"` på `<body>` og peg `--u-background-image` på en fil, der ligger i appen. Hent den ikke fra en anden vært.
 3. Brug tokens (`var(--color-text)` osv.) og `u-`-klasserne. Ingen enkeltstående farver, skygge, radier eller afstande, hvor et token findes.
 4. Har appen et framework som Bootstrap, så lad tokens stå ved siden af, og fastlås frameworkets egne variabler.
-5. Kør `node scripts/check-version.mjs din/useful.css` for at se, om du er bagud.
+5. Kør `node scripts/check-version.mjs din/useful.css` for at se, om du er bagud. Apps kan også have workflowet `Useful design version`, der hver mandag opretter en issue, når der er en nyere tag.
 
 Eksempel:
 
@@ -105,6 +116,19 @@ function toast(text, action) {            // action: { label: 'Fortryd', run() {
 </script>
 ```
 
+## App på telefon
+
+- **Felter er 16 px.** Det er med vilje: iOS Safari zoomer siden ind, når et felt under 16 px får fokus. Sæt ikke en mindre skrift på `u-field__control`.
+- **Bundtabbar.** `u-header__nav--tabbar` lægger menuen nederst under 640 px (`--breakpoint-main`). Headeren løftes over indholdet, men giv ikke headeren eller indholdet en højere `z-index` eller en `view-transition-name` uden at tjekke, at menuen stadig kan trykkes på nederst på en lang side.
+- **Installeret som app (hjemmeskærm).** Først da er `viewport-fit=cover` nødvendig i `<meta name="viewport">`, ellers rapporterer iOS ingen safe area, og tabbaren ligger under hjemmelinjen. Med `viewport-fit=cover` skal headeren selv holde afstand til statuslinjen og kameraudskæringen:
+
+```css
+.u-header { padding-top: env(safe-area-inset-top, 0px); padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); }
+```
+
+  En app i en almindelig browserfane skal ikke have `viewport-fit=cover`.
+- **Sideskift (view transitions).** Tjek `matchMedia('(prefers-reduced-motion: reduce)')` i JavaScript (D16), og brug `--duration-base` og `--ease-standard`.
+
 ## Hvad der deles, og hvad der ikke gør
 
 - **Deles:** tokens og CSS-klasser (`u-`-præfiks), HTML-opskrifter og tilgængelighedsregler.
@@ -113,7 +137,7 @@ function toast(text, action) {            // action: { label: 'Fortryd', run() {
 
 ## Versionering
 
-Semantisk versionering: **patch** for rettelser, **minor** for nye tokens eller klasser, **major** for brydende ændringer (omdøbte eller fjernede tokens/klasser, ændrede betydninger). Hver ændring kommer i `CHANGELOG.md`. Udgiv en version ved at hæve `VERSION` (og `package.json`), bygge og skrive posten i `CHANGELOG.md`. Når ændringen af `VERSION` lander på main, sætter workflowet `Tag version` tagget (`v0.1.0`) af sig selv, hvis kontrollerne består og tagget ikke findes. Det kan også startes i hånden fra Actions-fanen.
+Semantisk versionering: **patch** for rettelser, **minor** for nye tokens eller klasser, **major** for brydende ændringer (omdøbte eller fjernede tokens/klasser, ændrede betydninger). Hver ændring kommer i `CHANGELOG.md`. Udgiv en version ved at hæve `VERSION` (og `package.json`), bygge og skrive posten i `CHANGELOG.md`. Skriv "(udkast)" efter versionen, mens den ikke er merget; fjern det i samme PR, før den merges, for så findes tagget. Når ændringen af `VERSION` lander på main, sætter workflowet `Tag version` tagget (`v0.1.0`) af sig selv, hvis kontrollerne består og tagget ikke findes. Det kan også startes i hånden fra Actions-fanen.
 
 ## Ændringer
 

@@ -2,6 +2,7 @@
 
 ## Uden ny version
 
+- Dokumentationen passer til koden: README har appliste og låsemetode pr. app og et afsnit om apps på telefon, `docs/migration.md` er en statustabel, og `docs/decisions.md` siger, hvilke beslutninger der er valgfri eller delvist afløst. "(udkast)" er fjernet fra taggede versioner.
 - Nyt tema `themes/authentik/` til Authentiks login-side (2026.8). Pakken og `dist/useful.css` er uændret.
 - Nyt tema `themes/dokuwiki/` til DokuWikis standardskabelon.
 
@@ -16,7 +17,7 @@ Rettelse. Ingen nye klasser og ingen brydende ændringer, men felter og deres te
 - Stilguiden viser et tekstområde under Felter.
 - Fra panelreviewet af useful-design (2026-12-18).
 
-## 0.12.0 (udkast)
+## 0.12.0
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, men rettelserne af bundtabbaren gælder alle, der bruger den.
 
@@ -28,7 +29,7 @@ Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, men rettelser
 - Kontrastkontrollen har tre nye parringer (handlingsikon i skiven, også på natblå, og etiketter på natblå).
 - Foreslået af Ønskeseddel efter de første brugeres feedback (2026-12-13).
 
-## 0.11.0 (udkast)
+## 0.11.0
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og `u-grid` ser ud som før.
 
@@ -38,7 +39,7 @@ Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og `u-grid` s
 - Foreslået af dashboardets panelreview af Opsætning (2026-12-10), hvor siden havde egne mål for afkrydsning, fold-ud og kortkolonner.
 - Stilguiden viser de nye klasser.
 
-## 0.10.0 (udkast)
+## 0.10.0
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og bløde skift følger `prefers-reduced-motion` som før.
 
@@ -49,14 +50,14 @@ Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit, og bløde ski
 - Ny `u-toast` i en `u-toast-region` (`__message`, `__action`, `__close`, `--leaving`): kort bekræftelse med højst én handling, fx Fortryd. Natblå med hvid tekst (samme parring som D31, 15,18 til 1, nu også i kontrastkontrollens navn). Opskrift med script i README.
 - Stilguiden viser de nye klasser, og fanerne og headeren i guiden bruger indikatoren.
 
-## 0.9.0 (udkast)
+## 0.9.0
 
 Ny mindre version. Ingen ændringer i `useful.css` ud over versionsnummeret: apps behøver ikke opgradere.
 
 - Nyt tema til Actual Budget: `themes/actual-budget/actual.css` med vejledning og skærmbilleder. Det sætter 203 af Actuals farvevariabler og skriften til Useful-tokens (papirgrå side, Useful-blå handling og fokus, natblå sidebjælke, mærkefarver, data- og seriefarver). Kun lyst tema.
 - Nyt script `scripts/build-actual-theme.mjs`, der bygger temaet fra `src/tokens.css`. `npm run build` bygger det, og `npm run check` (og CI og tag-workflowet) fejler, hvis det er forældet, hvis Actuals egen kontrol ville afvise det, eller hvis en af 40 parringer falder under WCAG 2.2 AA.
 
-## 0.8.0 (udkast)
+## 0.8.0
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.
 
@@ -67,7 +68,7 @@ Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.
 - Foreslået af SparkSpend, hvis varmetabeller farves efter domæne (pris og elbil).
 - Rettet: `u-wordmark__mark` er nu flisen fra det store Useful-logo (ramme, tre skrå og to lodrette streger). Før var det en ramme med én skrå streg, der hældte den forkerte vej. Mærket er 27 × 20 px (før 22 × 16) og tegnes som maske, så det stadig følger `currentcolor`. Ny kilde-SVG: `assets/useful-mark.svg`.
 
-## 0.7.0 (udkast)
+## 0.7.0
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.
 
@@ -77,7 +78,7 @@ Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.
 - Kontrastkontrollen har ni nye parringer for natblå, papirgrå og feature-kortet.
 - Bygger videre på 0.6.0-kladden (D28 til D30), som ikke er tagget endnu.
 
-## 0.6.0 (udkast)
+## 0.6.0
 
 Ny mindre version. Ingen brydende ændringer: alt nyt er valgfrit.
 
@@ -125,7 +126,7 @@ Ny mindre version. Ingen brydende ændringer.
 - Kontrastkontrollen tester nu også mærkerne og `--text-warn`.
 - Nye beslutninger D20 (mærker), D21 (alle knapper mindst 44 px) og D22 (`--text-warn`).
 
-## 0.1.0 (udkast)
+## 0.1.0
 
 Første samling af Useful-designsystemet.
 

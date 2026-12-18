@@ -2,9 +2,24 @@
 
 En app er migreret, når den bruger `useful.css` (eller tokens) uden enkeltstående farver, og tjeklisten nederst er opfyldt. Rækkefølgen er vejledende, og hver app kan tage det i eget tempo (se README om fastlåsning af version).
 
+## Status (2026-12-18)
+
+Hvilken version en app står på, læses i appen selv (se README). Tabellen siger, hvad der mangler, før appen er helt på Useful design.
+
+| App | Bruger pakken | Åbne punkter |
+|---|---|---|
+| Homelab-portalen | Ja | Brandlaget (D31) er ikke taget i brug. Family Memories toner over på 1,2 s uden tokens (D16). |
+| Running | Ja | Canvas og SVG-plakater har stadig hex. `window.confirm()` tre steder, indtil systemet har en dialog. Brandlaget (D31) er ikke taget i brug. |
+| SparkSpend | Ja, ved siden af Bootstrap | Bootstrap-navbar i stedet for `u-header`. Font Awesome i stedet for SVG (D14). Bootstrap-modaler. Mange rå farver i `includes/style.css`. |
+| Overlap | Ja | Lokale kopier af tekstfelt, fieldset, tabel og fejloversigt, indtil systemet har dem. |
+| Ønskeseddel | Ja | Samme lokale kopier som Overlap. Ingen bekræftelse ved sletning, indtil systemet har en dialog. |
+| useful.dk | Nej | Egne farvevariabler med samme værdier som tokens. Tekst skjult i 4 s og scroll-animation (D16). |
+
+Tjeklisterne nedenfor er de oprindelige fra migreringen og er ikke krydset af.
+
 ## Running (React, `frontend/src`)
 
-*Status: pakken er i brug, men fastlåst på v0.2.0 (nu: v0.4.0). Mange indlejrede farver i `src/pages` er flyttet til tokens; canvas og SVG-plakater (`FlightMap`, `ShareCard`, `AreaPosters`, `YearPlayback`, `ContactSheet`) har stadig hex, fordi de ikke kan læse CSS-variabler direkte. Afkryds nedenfor kun det, der er kontrolleret i appen.*
+*Mange indlejrede farver i `src/pages` er flyttet til tokens; canvas og SVG-plakater (`FlightMap`, `ShareCard`, `AreaPosters`, `YearPlayback`, `ContactSheet`) har stadig hex, fordi de ikke kan læse CSS-variabler direkte. Afkryds nedenfor kun det, der er kontrolleret i appen.*
 
 - [ ] Kopiér `dist/useful.css` ind, importér den i `main.tsx` og sæt klassen `u-page` på `body`. Peg `--u-background-image` på en lokal fil.
 - [ ] Flyt de indlejrede farver i `App.tsx`, `AdminPage.tsx`, `OverviewPage.tsx`, `ActivitiesPage.tsx`, `PlanPage.tsx` og `AiSuggestionsPage.tsx` til tokens.
