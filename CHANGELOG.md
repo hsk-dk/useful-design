@@ -6,6 +6,13 @@
 - Nyt tema `themes/authentik/` til Authentiks login-side (2026.8). Pakken og `dist/useful.css` er uændret.
 - Nyt tema `themes/dokuwiki/` til DokuWikis standardskabelon.
 
+## 0.14.1
+
+Rettelse. Ingen ændringer i CSS'en ud over versionsbanneret.
+
+- `useful.js` er typet med JSDoc og består `tsc --checkJs --strict`. Før fejlede en kopi i en app med `checkJs` (SvelteKit-standard) appens typetjek. Opførslen er den samme.
+- CI kører typetjekket på `src/useful.js`.
+
 ## 0.14.0
 
 Ny mindre version. Ingen klasser eller tokens er fjernet, men to ting ser anderledes ud i alle apps, der opgraderer: headeren er natblå, og knapper giver efter, når man trykker.

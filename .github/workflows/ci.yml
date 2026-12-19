@@ -18,3 +18,5 @@ jobs:
         run: node scripts/check-contrast.mjs
       - name: Actual Budget theme is up to date, valid and readable
         run: node scripts/build-actual-theme.mjs --check
+      - name: useful.js passes a strict type check (apps run checkJs on a vendored copy)
+        run: npx --yes --package typescript@5 tsc --noEmit --allowJs --checkJs --strict --target es2022 --lib es2022,dom --module esnext src/useful.js

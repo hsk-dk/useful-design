@@ -2,7 +2,7 @@
 
 Fælles designsystem for Useful-apps: **tokens**, **framework-neutrale CSS-komponenter** og **stilguiden**. Formålet er, at Useful-apps ser ud og opfører sig som samme familie, uden at de skal bruge den samme teknologi.
 
-> Status: **0.14.0.** Beslutningerne står i `docs/decisions.md`. Seks apps bruger pakken, hver fastlåst på sin egen version:
+> Status: **0.14.1.** Beslutningerne står i `docs/decisions.md`. Seks apps bruger pakken, hver fastlåst på sin egen version:
 >
 > | App | Stak | Sådan er versionen låst |
 > |---|---|---|
@@ -80,6 +80,7 @@ if (await confirmDialog({ title: 'Slet træningen?', body: 'Det kan ikke fortryd
 - `toast(tekst, { action, onAction, duration = 5000, closeLabel = 'Luk' })` bruger `.u-toast-region` og laver en, hvis den mangler (sæt den hellere i `body` fra start). En ny toast afløser den forrige. Returnerer `{ close }`.
 - `confirmDialog({ title, body, confirm, cancel = 'Annuller', danger })` bygger en `u-dialog`, viser den med `showModal()` og fjerner den igen. Den kan også få en `<dialog class="u-dialog">` fra siden, hvis handlingsknap har `value="ok"`. Svaret er `true`, når brugeren valgte handlingen.
 - Engelske etiketter (D30): giv `closeLabel` og `cancel`.
+- Typerne står som JSDoc i filen, og den består `tsc --checkJs --strict`, så en kopi i `src/` i en SvelteKit-app består `svelte-check`.
 - **Lås den som CSS'en.** Apps med npm-tag får den med i samme integritet. Apps med en kopi lægger `useful.js` ved siden af `useful.css` og låser dens SHA-256 det samme sted som CSS'ens.
 
 ## Valgfrit: spotlight på kort (D27)
